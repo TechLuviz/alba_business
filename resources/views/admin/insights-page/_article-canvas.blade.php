@@ -55,7 +55,7 @@
             <input type="text" name="title" data-live="line" required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['title_min'] }}" maxlength="{{ $c['title_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="4" data-live="line" required data-word-max="{{ $c['long_word_max'] }}" minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}"></textarea>
+            <textarea name="description" rows="8" required placeholder="Write the full description. The article cards show only the first 1-2 sentences; the rest appears on the detail page."></textarea>
         </label>
         <label>Author (optional)
             <input type="text" name="author" maxlength="60" placeholder="e.g. Alba Editorial Team">

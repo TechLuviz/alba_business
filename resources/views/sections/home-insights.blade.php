@@ -41,7 +41,7 @@
                             <div class="insight-body">
                                 <p class="insight-num"><span>{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span><i></i></p>
                                 <h3>{{ $article->title }}</h3>
-                                <p class="insight-text">{{ $article->description }}</p>
+                                <p class="insight-text">{{ $article->excerpt() }}</p>
                             </div>
                             <span class="insight-go" aria-hidden="true">&rarr;</span>
                         </a>

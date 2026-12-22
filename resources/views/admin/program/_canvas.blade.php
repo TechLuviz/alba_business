@@ -104,6 +104,17 @@
         <div id="formatsList" data-max="{{ $ex['format_max'] }}" data-word-max="{{ $ex['word_max'] }}" data-title-min="{{ $ex['format_title_min'] }}" data-title-max="{{ $ex['format_title_max'] }}" data-desc-min="{{ $ex['format_desc_min'] }}" data-desc-max="{{ $ex['format_desc_max'] }}"></div>
         <button type="button" class="btn ghost" id="addFormatBtn">+ Add format</button>
 
+        <h4 style="margin: 18px 0 6px;">SEO <small style="font-weight:400;color:#7a8594">(optional)</small></h4>
+        <label>SEO title
+            <input type="text" name="seo_title" placeholder="SEO title">
+        </label>
+        <label>SEO description
+            <textarea name="seo_description" rows="3" placeholder="SEO description"></textarea>
+        </label>
+        <label>Focus keywords
+            <input type="text" name="focus_keywords" placeholder="e.g. business program, leadership course">
+        </label>
+
         <div class="grid2">
             <label>Display order (0-{{ $c['order_max'] }})
                 <input type="number" name="sort_order" data-live="number" min="0" max="{{ $c['order_max'] }}" value="0">

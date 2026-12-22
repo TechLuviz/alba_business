@@ -22,6 +22,15 @@ class InsightArticle extends Model
         });
     }
 
+    /** Short teaser for cards: the first two sentences of the description (the full text is shown on the detail page). */
+    public function excerpt(int $sentences = 2): string
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', (string) $this->description));
+        $parts = preg_split('/(?<=[.!?])\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
+
+        return implode(' ', array_slice($parts, 0, $sentences));
+    }
+
     public function sections(): HasMany
     {
         return $this->hasMany(InsightArticleContent::class)->orderBy('sort_order')->orderBy('id');

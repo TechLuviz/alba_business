@@ -289,7 +289,7 @@ class HomeController extends Controller
         $rules = [
             'category' => TextRules::line(true, $c['category_min'], $c['category_max'], $w),
             'title' => TextRules::line(true, $c['title_min'], $c['title_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $c['long_word_max']),
+            'description' => ['required', 'string'],
             'published_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:' . $c['date_min'], 'before_or_equal:' . now()->addYear()->toDateString()],
             'author' => ['nullable', 'string', 'max:60'],
             'seo_title' => ['nullable', 'string'],
@@ -304,7 +304,7 @@ class HomeController extends Controller
         ];
 
         $b = config('banner.insight_banner');
-        $data = $request->validate($rules, BannerRules::messages() + TextRules::messages(['category', 'title', 'description', 'sections.*.title', 'sections.*.body']) + [
+        $data = $request->validate($rules, BannerRules::messages() + TextRules::messages(['category', 'title', 'sections.*.title', 'sections.*.body']) + [
             'banner_image.dimensions' => "The banner image must be between {$b['min_width']}x{$b['min_height']} and {$b['max_width']}x{$b['max_height']} pixels.",
             'banner_image.max' => 'The banner image may not be larger than ' . round($b['max_kb'] / 1024) . ' MB.',
             'published_on.date_format' => 'Enter a valid date.',
@@ -1334,7 +1334,7 @@ class HomeController extends Controller
     {
         abort_unless($card->is_active, 404);
 
-        return view('program-detail', ['card' => $card, 'help' => ProgramSection::current()]);
+        return view('program-detail', ['card' => $card, 'help' => ProgramSection::current(), 'seoOverride' => ($card->seo_title || $card->seo_description || $card->focus_keywords) ? (object) ['meta_title' => $card->seo_title, 'meta_description' => $card->seo_description, 'focus_keyword' => $card->focus_keywords] : null]);
     }
 
     /* ---------- Admin: Page Settings > Home Page > Programs Section ---------- */
@@ -1559,6 +1559,10 @@ class HomeController extends Controller
                     $fail("The about this program text may not be longer than {$max} words (currently {$words}).");
                 }
             }]),
+            // SEO (all optional, no limits)
+            'seo_title' => ['nullable', 'string'],
+            'seo_description' => ['nullable', 'string'],
+            'focus_keywords' => ['nullable', 'string'],
             // detail-page banner (all optional)
             'banner_image' => BannerRules::image(false, 'program_banner.image'),
             'banner_title' => TextRules::lineNoDigits(false, $b['title_min'], $b['title_max'], $b['word_max']),
@@ -1651,6 +1655,9 @@ class HomeController extends Controller
             'image' => 'program image',
             'banner_image' => 'banner image',
             'about_text' => 'about this program text',
+            'seo_title' => 'SEO title',
+            'seo_description' => 'SEO description',
+            'focus_keywords' => 'focus keywords',
             'banner_title' => 'banner title',
             'banner_description' => 'banner description',
             'banner_levels' => 'banner levels text',

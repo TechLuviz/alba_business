@@ -11,6 +11,14 @@
     @if(data_get($seo, 'focus_keyword'))
         <meta name="keywords" content="{{ data_get($seo, 'focus_keyword') }}">
     @endif
+    <link rel="canonical" href="https://albahubbusiness.com{{ request()->getPathInfo() }}" />
+    <meta name="google-site-verification" content="NgBKvLBNJMtX3t3ej9pyykmeORIx8CJVmfiQbjky_6g" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZSR38MW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     @include('layout.favicon')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

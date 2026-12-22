@@ -18,7 +18,7 @@
                                 <time datetime="{{ $article->published_on->toDateString() }}">{{ $article->published_on->format('d M Y') }}</time>
                             </p>
                             <h3>{{ $article->title }}</h3>
-                            <p class="article-desc">{{ $article->description }}</p>
+                            <p class="article-desc">{{ $article->excerpt() }}</p>
                             <a class="article-more" href="{{ route('insights.show', $article) }}" aria-label="Read article: {{ $article->title }}">Read article <span aria-hidden="true">&rarr;</span></a>
                         </div>
                     </article>

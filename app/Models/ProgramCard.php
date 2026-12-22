@@ -11,6 +11,7 @@ class ProgramCard extends Model
         'image', 'sort_order', 'is_featured', 'is_active',
         'banner_image', 'banner_title', 'banner_description', 'banner_levels', 'banner_timeline',
         'about_text', 'slug', 'levels', 'curriculum_points', 'tool_items', 'formats',
+        'seo_title', 'seo_description', 'focus_keywords',
     ];
 
     protected $casts = ['is_featured' => 'boolean', 'is_active' => 'boolean', 'levels' => 'array', 'formats' => 'array', 'tool_items' => 'array'];
