@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SeoSetting;
+use App\Support\RichText;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,7 @@ class SeoSettingsController extends Controller
         $data = $request->validate([
             'page' => ['required', Rule::in(array_keys(SeoSetting::PAGES))],
             'meta_title' => ['nullable', 'string'],
-            'meta_description' => ['nullable', 'string'],
+            'meta_description' => RichText::rule(false),
             'focus_keyword' => array_merge(\App\Support\TextRules::line(false, 2, 2000, 24), [function (string $attribute, mixed $value, \Closure $fail) {
                 $words = count(preg_split('/\s+/u', trim($value), -1, PREG_SPLIT_NO_EMPTY));
                 if ($words < 100 || $words > 150) {

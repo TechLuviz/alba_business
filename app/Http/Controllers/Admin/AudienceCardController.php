@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AudienceCard;
 use App\Support\BannerRules;
+use App\Support\RichText;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
 
@@ -73,7 +74,6 @@ class AudienceCardController extends Controller
 
         $request->merge([
             'title' => $this->clean($request->input('title')),
-            'description' => $this->clean($request->input('description')),
             'image_alt' => $this->clean($request->input('image_alt')),
         ]);
 
@@ -81,7 +81,7 @@ class AudienceCardController extends Controller
 
         $rules = [
             'title' => ['required', 'string', "min:{$c['title_min']}", "max:{$c['title_max']}", 'regex:' . self::TEXT_PATTERN],
-            'description' => ['nullable', 'string', "max:{$c['description_max']}", 'regex:' . self::TEXT_PATTERN],
+            'description' => RichText::rule(false),
             'image_alt' => ['nullable', 'string', "max:{$c['alt_max']}", 'regex:' . self::TEXT_PATTERN],
             'sort_order' => ['nullable', 'integer', 'min:0', "max:{$c['order_max']}"],
             'image' => [
@@ -95,7 +95,6 @@ class AudienceCardController extends Controller
 
         $messages = [
             'title.regex' => $textMsg,
-            'description.regex' => $textMsg,
             'image_alt.regex' => $textMsg,
             'image.dimensions' => "The image must be between {$img['min_width']}x{$img['min_height']} and {$img['max_width']}x{$img['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($img['max_kb'] / 1024) . ' MB.',

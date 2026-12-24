@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProblemSection;
 use App\Support\BannerRules;
+use App\Support\RichText;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
 
@@ -39,7 +40,7 @@ class ProblemSectionController extends Controller
             'eyebrow' => ['required', 'string', "min:{$c['eyebrow_min']}", "max:{$c['eyebrow_max']}", ...$text($c['word_max'])],
             'heading' => ['required', 'string', "min:{$c['heading_min']}", "max:{$c['heading_max']}", ...$text($c['word_max'])],
             'heading_accent' => ['required', 'string', "min:{$c['accent_min']}", "max:{$c['accent_max']}", ...$text($c['word_max'])],
-            'description' => ['required', 'string', "min:{$c['description_min']}", "max:{$c['description_max']}", ...$text($c['description_word_max'])],
+            'description' => RichText::rule(true),
         ];
         $attributes = [
             'eyebrow' => 'section label',
@@ -57,7 +58,7 @@ class ProblemSectionController extends Controller
             $messages["card{$n}_image.dimensions"] = "Card {$n} image must be between {$i['min_width']}x{$i['min_height']} and {$i['max_width']}x{$i['max_height']} pixels.";
             $messages["card{$n}_image.max"] = "Card {$n} image may not be larger than " . round($i['max_kb'] / 1024) . ' MB.';
         }
-        foreach (['eyebrow', 'heading', 'heading_accent', 'description', 'card1_title', 'card2_title', 'card3_title', 'card4_title'] as $field) {
+        foreach (['eyebrow', 'heading', 'heading_accent', 'card1_title', 'card2_title', 'card3_title', 'card4_title'] as $field) {
             $messages["{$field}.regex"] = "The {$attributes[$field]} may only contain letters, spaces and . , ' - & ! ? (no numbers, emojis, special characters, leading or repeated spaces).";
         }
 

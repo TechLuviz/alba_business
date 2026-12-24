@@ -32,7 +32,7 @@
         </label>
 
         <label>Audience Description
-            <textarea name="description" rows="3" maxlength="{{ $c['description_max'] }}" placeholder="Short summary of this audience group..." data-clean-text></textarea>
+            <textarea name="description" data-rich rows="3" placeholder="Short summary of this audience group..."></textarea>
         </label>
 
         <label>Card Image <span id="imgReqStar">*</span>

@@ -12,7 +12,7 @@
         <div class="container program-banner-inner">
             <p class="program-banner-eyebrow">Program</p>
             <h1>{{ $card->banner_title ?: $card->title }}</h1>
-            @if($card->banner_description)<p class="program-banner-desc">{{ $card->banner_description }}</p>@endif
+            @if($card->banner_description)<div class="program-banner-desc rich">{!! \App\Support\RichText::html($card->banner_description) !!}</div>@endif
 
             @if($card->banner_levels || $card->banner_timeline)
                 <ul class="program-banner-meta">
@@ -39,7 +39,7 @@
             <div class="program-main">
                 @if($card->about_text)
                     <h2 class="pd-reveal program-about-h">About This Program</h2>
-                    <p class="program-about pd-reveal" style="--d:.08s">{{ $card->about_text }}</p>
+                    <div class="program-about rich pd-reveal" style="--d:.08s">{!! \App\Support\RichText::html($card->about_text) !!}</div>
                 @endif
 
                 <h2>What You&rsquo;ll Learn</h2>
@@ -93,7 +93,7 @@
                                 <i aria-hidden="true">@if(!empty($f['icon']))<img src="{{ asset($f['icon']) }}" alt="" loading="lazy">@else<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 11h18M8 3v4M16 3v4"/></svg>@endif</i>
                                 <div>
                                     <strong>{{ $f['title'] }}</strong>
-                                    @if(!empty($f['description']))<p>{{ $f['description'] }}</p>@endif
+                                    @if(!empty($f['description']))<div class="rich">{!! \App\Support\RichText::html($f['description']) !!}</div>@endif
                                 </div>
                             </div>
                         @endforeach
@@ -108,7 +108,7 @@
                     <div class="program-help-body">
                         <i class="program-help-rule" aria-hidden="true"></i>
                         @if($help->help_heading)<h3>{{ $help->help_heading }}</h3>@endif
-                        @if($help->help_description)<p>{{ $help->help_description }}</p>@endif
+                        @if($help->help_description)<div class="rich">{!! \App\Support\RichText::html($help->help_description) !!}</div>@endif
                         {{-- Static button: always opens the Contact page --}}
                         <a href="{{ route('contact') }}" class="program-help-btn">Contact Us <span aria-hidden="true">&rarr;</span></a>
                     </div>

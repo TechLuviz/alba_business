@@ -61,7 +61,7 @@
                     <td>{{ $i + 1 }}</td>
                     <td>
                         <strong class="strong ellipsis" style="display:block;">{{ $item->heading }} {{ $item->heading_accent }} <span class="tag">{{ $item->label }}</span></strong>
-                        <small class="ellipsis" style="color: var(--muted); display:block; max-width: 520px;">{{ $item->description }}</small>
+                        <small class="ellipsis" style="color: var(--muted); display:block; max-width: 520px;">{{ Str::limit(\App\Support\RichText::text($item->description), 160) }}</small>
                     </td>
                     <td class="r actions">
                         <button type="button" class="act" title="Edit" data-edit-principle="{{ json_encode(['id' => $item->id, 'label' => $item->label, 'heading' => $item->heading, 'heading_accent' => $item->heading_accent, 'description' => $item->description]) }}">@include('admin.partials.icon-edit')</button>

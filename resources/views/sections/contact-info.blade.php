@@ -9,7 +9,7 @@
                     $accentLast = array_pop($accentWords);
                 @endphp
                 <h2><span>{{ $contactInfo->heading }}</span><em>@if($accentWords){{ implode(' ', $accentWords) }} @endif<span class="bf-word">{{ $accentLast }}<svg class="butterfly" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g class="bf-body"><g class="bf-wing bf-left"><path d="M32 22C22 4 6 2 4 12c-2 9 8 14 16 13-8 2-13 8-10 14 3 6 14 3 22-12z" fill="#c8914a"/><path d="M32 24c-8 2-14 8-12 14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/></g><g class="bf-wing bf-right"><path d="M32 22C42 4 58 2 60 12c2 9-8 14-16 13 8 2 13 8 10 14-3 6-14 3-22-12z" fill="#e2b273"/><path d="M32 24c8 2 14 8 12 14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/></g><rect x="30.5" y="16" width="3" height="22" rx="1.5" fill="#3a2c1a"/><path d="M31 16c-2-6-5-8-7-9M33 16c2-6 5-8 7-9" fill="none" stroke="#3a2c1a" stroke-width="1.2" stroke-linecap="round"/></g></svg></span></em></h2>
-                @if($contactInfo->description)<p class="contact-desc">{{ $contactInfo->description }}</p>@endif
+                @if($contactInfo->description)<div class="contact-desc rich">{!! \App\Support\RichText::html($contactInfo->description) !!}</div>@endif
 
                 <div class="contact-cards">
                     @if($contactInfo->email)

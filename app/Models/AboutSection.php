@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class AboutSection extends Model
@@ -12,7 +13,7 @@ class AboutSection extends Model
         'image_position', 'is_active',
     ];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'description' => RichHtml::class];
 
     public static function current(): self
     {

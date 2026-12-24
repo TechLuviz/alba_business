@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProgramCard;
 use App\Models\ProgramSection;
+use App\Support\RichText;
 use App\Support\TextRules;
 use Illuminate\Http\Request;
 
@@ -26,8 +27,8 @@ class ProgramSectionController extends Controller
             'eyebrow' => TextRules::lineNoDigits(true, $c['eyebrow_min'], $c['eyebrow_max'], $c['word_max']),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $c['word_max']),
             'heading' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $c['word_max']),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $c['word_max']),
-        ], TextRules::messagesNoDigits(['eyebrow', 'heading_accent', 'heading', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messagesNoDigits(['eyebrow', 'heading_accent', 'heading']), [
             'eyebrow' => 'section label',
             'heading_accent' => 'highlighted heading line',
             'heading' => 'heading',

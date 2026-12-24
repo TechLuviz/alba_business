@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class AudienceCard extends Model
@@ -16,6 +17,7 @@ class AudienceCard extends Model
     ];
 
     protected $casts = [
+        'description' => RichHtml::class,
         'is_active' => 'boolean',
         'sort_order' => 'integer',
     ];

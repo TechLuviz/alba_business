@@ -38,7 +38,7 @@
                     </td>
                     <td>
                         <strong class="strong ellipsis" style="display:block;">{{ $point->title }}</strong>
-                        <small class="ellipsis" style="color: var(--muted); display:block; max-width: 320px;">{{ $point->description }}</small>
+                        <small class="ellipsis" style="color: var(--muted); display:block; max-width: 320px;">{{ Str::limit(\App\Support\RichText::text($point->description), 120) }}</small>
                     </td>
                     <td><span class="badge-gold">#{{ $point->sort_order }}</span></td>
                     <td>

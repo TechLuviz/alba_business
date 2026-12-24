@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class AboutStory extends Model
@@ -11,7 +12,7 @@ class AboutStory extends Model
         'quote', 'person_name', 'person_role', 'image', 'is_active',
     ];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'paragraph_1' => RichHtml::class, 'paragraph_2' => RichHtml::class, 'quote' => RichHtml::class];
 
     public static function current(): self
     {

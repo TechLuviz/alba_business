@@ -34,7 +34,7 @@
                 <h3 style="font-size: .95rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 6px 0 10px;">Typography &amp; Content</h3>
 
                 <div class="spec" style="margin-bottom: 10px; padding: 8px 12px; font-size: .78rem;">
-                    <strong>Text:</strong> letters, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no numbers, emojis or symbols.
+                    <strong>Headings:</strong> letters, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no numbers, emojis or symbols.
                 </div>
 
                 <label>Section Eyebrow Text
@@ -51,7 +51,7 @@
                 </label>
 
                 <label>Supporting Description
-                    <textarea name="description" rows="2" minlength="{{ config('banner.audience.description_min') }}" maxlength="{{ config('banner.audience.description_max') }}" placeholder="Built for ambitious minds ready to learn, build, lead, and create meaningful impact." data-live="line" data-no-digits>{{ old('description', $audience->description) }}</textarea>
+                    <textarea name="description" data-rich rows="2" placeholder="Built for ambitious minds ready to learn, build, lead, and create meaningful impact.">{{ old('description', $audience->description) }}</textarea>
                 </label>
 
                 <h3 style="font-size: .95rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 10px 0 8px;">Carousel Behavior</h3>
@@ -119,7 +119,7 @@
                         </td>
                         <td>
                             <strong class="strong ellipsis" style="display:block;">{{ $card->title }}</strong>
-                            <small class="ellipsis" style="color: var(--muted); display:block; max-width: 200px;">{{ $card->description ?: 'No description' }}</small>
+                            <small class="ellipsis" style="color: var(--muted); display:block; max-width: 200px;">{{ Str::limit(\App\Support\RichText::text($card->description), 120) ?: 'No description' }}</small>
                         </td>
                         <td><span class="badge-gold">#{{ $card->sort_order }}</span></td>
                         <td>
@@ -130,7 +130,7 @@
                         </td>
                         <td class="r actions">
                             <button type="button" class="act" title="View Preview"
-                                    data-view="{{ json_encode(['type' => 'image', 'src' => $card->image ? asset($card->image) : '', 'title' => $card->title, 'desc' => $card->description]) }}">
+                                    data-view="{{ json_encode(['type' => 'image', 'src' => $card->image ? asset($card->image) : '', 'title' => $card->title, 'desc' => \App\Support\RichText::text($card->description)]) }}">
                                 @include('admin.partials.icon-eye')
                             </button>
                             <button type="button" class="act" title="Edit Card"

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\InsightCtaCard;
+use App\Support\RichText;
 use App\Support\TextRules;
 use Illuminate\Http\Request;
 
@@ -22,8 +23,8 @@ class InsightCtaCardController extends Controller
         $data = $request->validate([
             'heading' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
-        ], TextRules::messages(['heading', 'heading_accent', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messages(['heading', 'heading_accent']), [
             'heading' => 'heading',
             'heading_accent' => 'highlighted heading',
             'description' => 'description',

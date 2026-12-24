@@ -11,7 +11,7 @@
                         <span>{{ $aboutCta->heading_line_2 }}</span>
                         <em>{{ $aboutCta->heading_accent }}</em>
                     </h2>
-                    @if($aboutCta->description)<p class="about-cta-desc">{{ $aboutCta->description }}</p>@endif
+                    @if($aboutCta->description)<div class="about-cta-desc rich">{!! \App\Support\RichText::html($aboutCta->description) !!}</div>@endif
                     {{-- Static button: change the text / link here in the code --}}
                     <a href="{{ route('contact') }}" class="about-cta-btn"><span>Get in touch</span><i aria-hidden="true">&rarr;</i></a>
                 </div>

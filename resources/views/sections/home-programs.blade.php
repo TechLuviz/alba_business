@@ -9,7 +9,7 @@
                     @if($programSection->heading_accent)<em>{{ $programSection->heading_accent }}</em>@endif
                     @if($programSection->heading)<span>{{ $programSection->heading }}</span>@endif
                 </h2>
-                @if($programSection->description)<p class="programs-desc">{{ $programSection->description }}</p>@endif
+                @if($programSection->description)<div class="programs-desc rich">{!! \App\Support\RichText::html($programSection->description) !!}</div>@endif
             </div>
 
             {{-- always a single-row auto-sliding carousel, whatever the number of cards --}}

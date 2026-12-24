@@ -16,7 +16,7 @@
                 <time datetime="{{ $article->published_on->toDateString() }}">{{ $article->published_on->format('d M Y') }}</time>
             </div>
 
-            <p class="insight-detail-text">{!! nl2br(e($article->description)) !!}</p>
+            <div class="insight-detail-text rich">{!! \App\Support\RichText::html($article->description) !!}</div>
 
             @if($article->sections->isNotEmpty())
                 <p class="insight-toc-label"><span>Table of contents</span></p>
@@ -41,7 +41,7 @@
                     @foreach($article->sections as $i => $s)
                         <div class="insight-section" id="section-{{ $i + 1 }}">
                             <h2>{{ $i + 1 }}. {{ $s->title }}</h2>
-                            <p>{!! nl2br(e($s->body)) !!}</p>
+                            <div class="rich">{!! \App\Support\RichText::html($s->body) !!}</div>
                         </div>
                     @endforeach
                 </div>
@@ -61,7 +61,7 @@
                 <div class="insight-cta">
                     <h3>{{ $cta->heading }} <em>{{ $cta->heading_accent }}</em></h3>
                     <i class="insight-cta-rule" aria-hidden="true"></i>
-                    @if($cta->description)<p>{{ $cta->description }}</p>@endif
+                    @if($cta->description)<div class="rich">{!! \App\Support\RichText::html($cta->description) !!}</div>@endif
                     {{-- Static button: change the text / link here in the code --}}
                     <a href="{{ route('home') }}#programs" class="insight-cta-btn">Explore Courses</a>
                 </div>

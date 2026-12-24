@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class ProgramCard extends Model
@@ -14,7 +15,7 @@ class ProgramCard extends Model
         'seo_title', 'seo_description', 'focus_keywords',
     ];
 
-    protected $casts = ['is_featured' => 'boolean', 'is_active' => 'boolean', 'levels' => 'array', 'formats' => 'array', 'tool_items' => 'array'];
+    protected $casts = ['is_featured' => 'boolean', 'is_active' => 'boolean', 'levels' => 'array', 'formats' => 'array', 'tool_items' => 'array', 'banner_description' => RichHtml::class, 'about_text' => RichHtml::class, 'seo_description' => RichHtml::class];
 
     /** Slug is created once from the title (kept stable afterwards so shared links keep working). */
     protected static function booted(): void

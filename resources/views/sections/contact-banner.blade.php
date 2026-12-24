@@ -6,7 +6,7 @@
                 @if($contactBanner->heading_line_1)<span>{{ $contactBanner->heading_line_1 }}</span>@endif
                 @if($contactBanner->heading_line_2)<span>{{ $contactBanner->heading_line_2 }}</span>@endif
             </h1>
-            @if($contactBanner->description)<p>{{ $contactBanner->description }}</p>@endif
+            @if($contactBanner->description)<div class="rich">{!! \App\Support\RichText::html($contactBanner->description) !!}</div>@endif
         </div>
     </section>
 @endif

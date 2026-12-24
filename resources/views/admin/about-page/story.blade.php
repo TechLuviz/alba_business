@@ -28,16 +28,13 @@
 
         <h3>Story text</h3>
         <label>First paragraph *
-            <textarea name="paragraph_1" rows="5" data-live="line" data-no-digits required data-word-max="{{ $c['long_word_max'] }}"
-                      minlength="{{ $c['para1_min'] }}" maxlength="{{ $c['para1_max'] }}" placeholder="{{ $hint }}">{{ old('paragraph_1', $story->paragraph_1) }}</textarea>
+            <textarea name="paragraph_1" data-rich rows="5" required placeholder="Write the text here...">{{ old('paragraph_1', $story->paragraph_1) }}</textarea>
         </label>
         <label>Second paragraph *
-            <textarea name="paragraph_2" rows="4" data-live="line" data-no-digits required data-word-max="{{ $c['long_word_max'] }}"
-                      minlength="{{ $c['para2_min'] }}" maxlength="{{ $c['para2_max'] }}" placeholder="{{ $hint }}">{{ old('paragraph_2', $story->paragraph_2) }}</textarea>
+            <textarea name="paragraph_2" data-rich rows="4" required placeholder="Write the text here...">{{ old('paragraph_2', $story->paragraph_2) }}</textarea>
         </label>
         <label>Quote *
-            <textarea name="quote" rows="3" data-live="line" data-no-digits required data-word-max="{{ $c['long_word_max'] }}"
-                      minlength="{{ $c['quote_min'] }}" maxlength="{{ $c['quote_max'] }}" placeholder="{{ $hint }}">{{ old('quote', $story->quote) }}</textarea>
+            <textarea name="quote" data-rich rows="3" required placeholder="Write the text here...">{{ old('quote', $story->quote) }}</textarea>
         </label>
 
         <h3>Person card</h3>

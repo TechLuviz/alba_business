@@ -16,7 +16,7 @@
             <div class="about-copy">
                 @if($about->eyebrow)<p class="about-eyebrow">{{ $about->eyebrow }}</p>@endif
                 @if($about->heading)<h2>{{ $about->heading }}</h2>@endif
-                @if($about->description)<p class="about-text">{{ $about->description }}</p>@endif
+                @if($about->description)<div class="about-text rich">{!! \App\Support\RichText::html($about->description) !!}</div>@endif
                 {{-- Static button: change the text / link here in the code --}}
                 <a href="{{ route('about') }}" class="about-btn">
                     <span>Our Story</span>

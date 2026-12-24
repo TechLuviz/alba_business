@@ -7,7 +7,7 @@
                         <p class="team-eyebrow"><span></span>{{ $teamSection->eyebrow }}</p>
                     @endif
                     <h2>{{ $teamSection->heading }} <em>{{ $teamSection->heading_accent }}</em></h2>
-                    @if($teamSection->description)<p class="team-desc">{{ $teamSection->description }}</p>@endif
+                    @if($teamSection->description)<div class="team-desc rich">{!! \App\Support\RichText::html($teamSection->description) !!}</div>@endif
                 </div>
                 {{-- Static button: change the text / link here in the code --}}
                 <a href="{{ route('about') }}#our-team" class="team-viewall">View All <span aria-hidden="true">&rarr;</span></a>

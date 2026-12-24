@@ -17,7 +17,7 @@
                     <div class="principle-text">
                         <p class="principle-label">{{ $item->label }}</p>
                         <h3><span>{{ $item->heading }}</span><em>{{ $item->heading_accent }}</em></h3>
-                        <p class="principle-desc">{{ $item->description }}</p>
+                        <div class="principle-desc rich">{!! \App\Support\RichText::html($item->description) !!}</div>
                     </div>
                 </article>
             @endforeach

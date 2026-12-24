@@ -17,7 +17,7 @@
         <div class="spec">
             <strong>Requirements</strong>
             <ul>
-                <li>Text: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
+                <li>Titles and headings: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
                 <li>The heading is shown in two lines: a dark line, then the gold italic accent line.</li>
             </ul>
         </div>
@@ -32,7 +32,7 @@
             <input type="text" name="heading_accent" data-live="line" data-no-digits required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['accent_min'] }}" maxlength="{{ $c['accent_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="4" data-live="line" data-no-digits required data-word-max="{{ $c['long_word_max'] }}" minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}"></textarea>
+            <textarea name="description" data-rich rows="4" required placeholder="Write the text here..."></textarea>
         </label>
 
         <div class="canvas-foot">

@@ -27,8 +27,7 @@
                        minlength="{{ $c['heading_min'] }}" maxlength="{{ $c['heading_max'] }}" placeholder="{{ $hint }}">
             </label>
             <label>Description *
-                <textarea name="description" rows="3" data-live="line" data-no-digits required data-word-max="{{ $c['word_max'] }}"
-                          minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">{{ old('description', $program->description) }}</textarea>
+                <textarea name="description" data-rich rows="3" required placeholder="Write the text here...">{{ old('description', $program->description) }}</textarea>
             </label>
 
             <div class="check end" style="margin: 8px 0 16px;">
@@ -79,8 +78,7 @@
                        minlength="{{ $hp['heading_min'] }}" maxlength="{{ $hp['heading_max'] }}" placeholder="e.g. Have Any Questions?">
             </label>
             <label>Card description
-                <textarea name="help_description" rows="3" data-live="line" data-no-digits data-word-max="{{ $hp['word_max'] }}"
-                          minlength="{{ $hp['description_min'] }}" maxlength="{{ $hp['description_max'] }}" placeholder="{{ $hint }}">{{ old('help_description', $program->help_description) }}</textarea>
+                <textarea name="help_description" data-rich rows="3" placeholder="Write the text here...">{{ old('help_description', $program->help_description) }}</textarea>
             </label>
             <div class="check end" style="margin: 8px 0 16px;">
                 <span>Show contact card on website</span>
@@ -159,9 +157,6 @@
 @endsection
 
 @push('scripts')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.js"></script>
 <script>
     (function () {
         // ---- features editor: a single bullet list, one bullet per feature ----
@@ -273,13 +268,13 @@
             row.innerHTML = '<strong class="fm-num"></strong>'
                 + '<button type="button" class="fm-del" title="Remove" aria-label="Remove format" style="' + delStyle + '">&times;</button>'
                 + '<label>Format title<input type="text" data-f="title" data-live="line" data-no-digits data-word-max="' + d.wordMax + '" minlength="' + d.titleMin + '" maxlength="' + d.titleMax + '" value="' + escA(f.title) + '" placeholder="e.g. 5 Days per Week"></label>'
-                + '<label>Format description<input type="text" data-f="description" data-live="line" data-no-digits data-word-max="' + d.wordMax + '" minlength="' + d.descMin + '" maxlength="' + d.descMax + '" value="' + escA(f.description) + '" placeholder="Letters, numbers, spaces and . , \' - &amp; ! ? only"></label>'
+                + '<label>Format description<textarea data-f="description" data-rich rows="3" placeholder="Write the text here...">' + escA(f.description) + '</textarea></label>'
                 + iconHtml(f);
             bindIcon(row);
             const t = row.querySelector('[data-f=title]'), ds = row.querySelector('[data-f=description]');
             ds.addEventListener('input', () => { const need = ds.value.trim() !== ''; if (t.required !== need) { t.required = need; t.dispatchEvent(new Event('input', { bubbles: true })); } });
             row.querySelector('.fm-del').onclick = () => { row.remove(); renumberFm(); };
-            fmList.appendChild(row); renumberFm();
+            fmList.appendChild(row); renumberFm(); Rich.init(row);
         }
         function setFormats(list) { fmList.innerHTML = ''; (list || []).forEach(addFormat); renumberFm(); }
         addFm.onclick = () => addFormat();

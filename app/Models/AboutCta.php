@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class AboutCta extends Model
@@ -11,7 +12,7 @@ class AboutCta extends Model
         'image_main', 'image_small', 'image_caption', 'is_active',
     ];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'description' => RichHtml::class];
 
     public static function current(): self
     {

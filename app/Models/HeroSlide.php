@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class HeroSlide extends Model
@@ -12,5 +13,5 @@ class HeroSlide extends Model
         'image', 'sort_order', 'is_active',
     ];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'description' => RichHtml::class];
 }

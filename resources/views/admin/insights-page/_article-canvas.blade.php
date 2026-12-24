@@ -18,7 +18,7 @@
         <div class="spec">
             <strong>Requirements</strong>
             <ul>
-                <li>Text: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
+                <li>Titles and headings: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
                 <li>Image: {{ $img['recommended'] }}</li>
                 <li>Min {{ $img['min_width'] }} x {{ $img['min_height'] }} px &middot; max {{ $img['max_width'] }} x {{ $img['max_height'] }} px &middot; max {{ round($img['max_kb'] / 1024) }} MB</li>
                 <li>The "Read article" link is optional: without one, the card has no link.</li>
@@ -55,7 +55,7 @@
             <input type="text" name="title" data-live="line" required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['title_min'] }}" maxlength="{{ $c['title_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="8" required placeholder="Write the full description. The article cards show only the first 1-2 sentences; the rest appears on the detail page."></textarea>
+            <textarea name="description" data-rich rows="8" required placeholder="Write the full description. The article cards show only the first 1-2 sentences; the rest appears on the detail page."></textarea>
         </label>
         <label>Author (optional)
             <input type="text" name="author" maxlength="60" placeholder="e.g. Alba Editorial Team">
@@ -66,12 +66,12 @@
             <input type="text" name="seo_title" placeholder="Title shown in search results (blank uses the article title)">
         </label>
         <label>SEO description
-            <textarea name="seo_description" rows="3" placeholder="Summary shown in search results (blank uses the article description)"></textarea>
+            <textarea name="seo_description" data-rich rows="3" placeholder="Summary shown in search results (blank uses the article description)"></textarea>
         </label>
 
         <div class="toc-editor">
             <strong>Table of contents</strong>
-            <p class="hint">Each entry is listed on the article page; clicking it shows the text with that entry's own reading time (set it, or leave it blank to calculate from the words). Letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only, no emojis or special characters.</p>
+            <p class="hint">Each entry is listed on the article page; clicking it shows the text with that entry's own reading time (set it, or leave it blank to calculate from the words). Titles: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only.</p>
             <div id="tocRows"></div>
             <button type="button" class="btn ghost" id="addTocRow">+ Add entry</button>
         </div>

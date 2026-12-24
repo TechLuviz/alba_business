@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class AudienceSection extends Model
@@ -25,6 +26,7 @@ class AudienceSection extends Model
     ];
 
     protected $casts = [
+        'description' => RichHtml::class,
         'autoplay' => 'boolean',
         'is_active' => 'boolean',
         'padding_top' => 'integer',

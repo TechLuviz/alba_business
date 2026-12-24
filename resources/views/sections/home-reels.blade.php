@@ -9,7 +9,7 @@
                     <span>{{ $reelSection->heading }}</span>
                     <em>{{ $reelSection->heading_accent }}</em>
                 </h2>
-                @if($reelSection->description)<p class="reels-desc">{{ $reelSection->description }}</p>@endif
+                @if($reelSection->description)<div class="reels-desc rich">{!! \App\Support\RichText::html($reelSection->description) !!}</div>@endif
             </div>
 
             <div class="reels-stage" id="reelsStage" aria-roledescription="carousel" aria-label="Videos">

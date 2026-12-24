@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php($seo = $seoOverride ?? \App\Models\SeoSetting::where('page', request()->route()?->getName())->first())
     <title>{{ $seo?->meta_title ?: trim($__env->yieldContent('title', config('app.name'))) }}</title>
-    @if($seo?->meta_description)
-        <meta name="description" content="{{ $seo->meta_description }}">
+    @if($seoDescription = \App\Support\RichText::text($seo?->meta_description))
+        <meta name="description" content="{{ $seoDescription }}">
     @endif
     @if(data_get($seo, 'focus_keyword'))
         <meta name="keywords" content="{{ data_get($seo, 'focus_keyword') }}">
@@ -33,6 +33,8 @@
 
     <main>
         @yield('content')
+
+        @include('layout.faq')
     </main>
 
     @include('layout.footer')

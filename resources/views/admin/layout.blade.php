@@ -40,6 +40,7 @@
 
     <div class="backdrop" id="backdrop"></div>
     <script src="{{ asset('assets/js/admin.js') }}?v={{ filemtime(public_path('assets/js/admin.js')) }}"></script>
+    @include('admin.partials.summernote')
     <script src="{{ asset('assets/js/admin-select.js') }}?v={{ filemtime(public_path('assets/js/admin-select.js')) }}"></script>
     <script>
         // Stop the mouse wheel from silently changing a focused number field while scrolling the page/panel.

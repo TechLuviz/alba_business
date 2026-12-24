@@ -32,8 +32,7 @@
                    minlength="{{ $c['accent_min'] }}" maxlength="{{ $c['accent_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="3" data-live="line" data-no-digits required data-word-max="{{ $c['long_word_max'] }}"
-                      minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">{{ old('description', $cta->description) }}</textarea>
+            <textarea name="description" data-rich rows="3" required placeholder="Write the text here...">{{ old('description', $cta->description) }}</textarea>
         </label>
         <p class="hint">The "Get in touch" button is static and is changed in the code.</p>
 

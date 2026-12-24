@@ -6,7 +6,7 @@
                 @if($insightBanner->heading_line_1)<span>{{ $insightBanner->heading_line_1 }}</span>@endif
                 @if($insightBanner->heading_line_2)<span>{{ $insightBanner->heading_line_2 }}</span>@endif
             </h1>
-            @if($insightBanner->description)<p>{{ $insightBanner->description }}</p>@endif
+            @if($insightBanner->description)<div class="rich">{!! \App\Support\RichText::html($insightBanner->description) !!}</div>@endif
         </div>
     </section>
 @endif

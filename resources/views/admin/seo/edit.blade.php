@@ -22,7 +22,7 @@
         </label>
 
         <label>Description
-            <textarea name="meta_description" rows="4" placeholder="Short summary shown in search results">{{ old('meta_description', $seo->meta_description) }}</textarea>
+            <textarea name="meta_description" data-rich rows="4" placeholder="Short summary shown in search results">{{ old('meta_description', $seo->meta_description) }}</textarea>
         </label>
 
         <label>Focus keyword (100 to 150 words)

@@ -6,7 +6,6 @@
 @section('breadcrumbs')<a href="{{ route('admin.banners.index') }}">Home</a> <span>&rsaquo;</span> Page Settings <span>&rsaquo;</span> {{ ($page ?? 'home') === 'about' ? 'About Page' : 'Home Page' }} <span>&rsaquo;</span> Content Section @endsection
 
 @section('content')
-    @php($c = config('banner.home_content'))
     <form method="POST" action="{{ $isAbout ? route('admin.aboutpage.content.update') : route('admin.homecontent.update') }}" class="card form-card" id="homeContentForm" data-live-validate novalidate style="max-width: 100%;">
         @csrf
         @method('PUT')
@@ -14,11 +13,10 @@
         <p class="hint">{{ $isAbout ? 'This section appears on the About page, just before the Get In Touch section.' : 'This section appears on the home page right after the Insights / Team area.' }} It stays hidden until it has text and the switch below is on.</p>
 
         <h3>Content *</h3>
-        <p class="hint">Headings, bold, lists and links are supported. Pasted formatting is cleaned automatically. {{ $c['content_min'] }}&ndash;{{ $c['content_max'] }} words.</p>
+        <p class="hint">Headings, bold, lists and links are supported. Pasted formatting is cleaned automatically.</p>
         <textarea name="content" id="homeContentBody">{{ old('content', $section->content) }}</textarea>
         <p class="field-error" id="homeContentError" role="alert"></p>
         @error('content')<p class="field-error" style="display:block">{{ $message }}</p>@enderror
-        <small id="homeContentCount" style="color: var(--muted)"></small>
 
         <h3>Visibility</h3>
         <div class="check end">
@@ -34,13 +32,9 @@
 @endsection
 
 @push('scripts')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.js"></script>
 <script>
     (function () {
-        const MIN = {{ $c['content_min'] }}, MAX = {{ $c['content_max'] }};
-        const $ed = $('#homeContentBody'), err = document.getElementById('homeContentError'), count = document.getElementById('homeContentCount');
+        const $ed = $('#homeContentBody'), err = document.getElementById('homeContentError');
         $ed.summernote({
             height: 300, placeholder: 'Write the section text here...', disableDragAndDrop: true,
             toolbar: [
@@ -53,22 +47,14 @@
             styleTags: ['p', 'h3', 'h4', 'blockquote'],
             callbacks: { onChange() { check(); } },
         });
-        function wordCount() {
-            const box = document.createElement('div');
-            box.innerHTML = $ed.summernote('code').replace(/<\/(p|li|h[1-6]|blockquote)>|<br\s*\/?>/gi, m => m + ' ');
-            const t = box.textContent.replace(/[\s ]+/g, ' ').trim();
-            return t ? t.split(' ').length : 0;
-        }
         function check() {
-            const n = wordCount(); let msg = '';
-            if (n < MIN) msg = 'The content must have at least ' + MIN + ' words (currently ' + n + ').';
-            else if (n > MAX) msg = 'The content may not be longer than ' + MAX + ' words (currently ' + n + ').';
+            const box = document.createElement('div');
+            box.innerHTML = $ed.summernote('code');
+            const msg = box.textContent.replace(/[\s\u00a0]+/g, '') ? '' : 'The content is required.';
             err.textContent = msg; err.style.display = msg ? 'block' : '';
             document.querySelector('.note-editor').style.borderColor = msg ? '#c0392b' : '';
-            count.textContent = n + ' / ' + MAX + ' words (minimum ' + MIN + ')';
             return msg;
         }
-        check();
         document.getElementById('homeContentForm').addEventListener('submit', e => {
             $ed.val($ed.summernote('code'));
             if (check()) { e.preventDefault(); e.stopImmediatePropagation(); document.querySelector('.note-editable').focus(); }

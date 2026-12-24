@@ -23,8 +23,7 @@
                    minlength="{{ $c['heading_min'] }}" maxlength="{{ $c['heading_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="4" data-live="line" required data-word-max="{{ $c['word_max'] }}"
-                      minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">{{ old('description', $card->description) }}</textarea>
+            <textarea name="description" data-rich rows="4" required placeholder="Write the text here...">{{ old('description', $card->description) }}</textarea>
         </label>
 
         <h3>Visibility</h3>

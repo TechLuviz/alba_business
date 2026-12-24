@@ -19,7 +19,7 @@
             <input type="text" name="heading" data-live="line" data-no-digits value="{{ old('heading', $about->heading) }}" minlength="{{ $c['heading_min'] }}" maxlength="{{ $c['heading_max'] }}">
         </label>
         <label>Description
-            <textarea name="description" data-live="line" data-no-digits rows="4" minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}">{{ old('description', $about->description) }}</textarea>
+            <textarea name="description" data-rich rows="4">{{ old('description', $about->description) }}</textarea>
         </label>
 
         <h3>Images</h3>
@@ -78,7 +78,7 @@
 <script>
     (function () {
         // inline validation: no leading spaces, repeated spaces, emojis or unicode
-        const TEXT = '#aboutForm input[name=eyebrow], #aboutForm input[name=heading], #aboutForm textarea[name=description]';
+        const TEXT = '#aboutForm input[name=eyebrow], #aboutForm input[name=heading]';
         const rule = el => {
             const v = el.value;
             if (/[^\x20-\x7E\r\n]/.test(v)) return 'Emojis, special unicode and control characters are not allowed.';

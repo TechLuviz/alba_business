@@ -18,9 +18,9 @@
                     <p class="about-story-eyebrow">{{ $aboutStory->eyebrow }}<span></span></p>
                 @endif
                 <h2>{{ $aboutStory->heading }} <em>{{ $aboutStory->heading_accent }}</em></h2>
-                @if($aboutStory->paragraph_1)<p class="about-story-text">{{ $aboutStory->paragraph_1 }}</p>@endif
-                @if($aboutStory->paragraph_2)<p class="about-story-text">{{ $aboutStory->paragraph_2 }}</p>@endif
-                @if($aboutStory->quote)<blockquote class="about-story-quote">&ldquo;{{ $aboutStory->quote }}&rdquo;</blockquote>@endif
+                @if($aboutStory->paragraph_1)<div class="about-story-text rich">{!! \App\Support\RichText::html($aboutStory->paragraph_1) !!}</div>@endif
+                @if($aboutStory->paragraph_2)<div class="about-story-text rich">{!! \App\Support\RichText::html($aboutStory->paragraph_2) !!}</div>@endif
+                @if($aboutStory->quote)<blockquote class="about-story-quote rich">{!! \App\Support\RichText::html($aboutStory->quote) !!}</blockquote>@endif
             </div>
         </div>
     </section>

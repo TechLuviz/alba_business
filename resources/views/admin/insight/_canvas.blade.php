@@ -18,7 +18,7 @@
         <div class="spec">
             <strong>Requirements</strong>
             <ul>
-                <li>Text: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
+                <li>Titles and headings: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
                 <li>Image: {{ $img['recommended'] }}</li>
                 <li>Min {{ $img['min_width'] }} x {{ $img['min_height'] }} px &middot; max {{ $img['max_width'] }} x {{ $img['max_height'] }} px &middot; max {{ round($img['max_kb'] / 1024) }} MB</li>
             </ul>
@@ -36,7 +36,7 @@
             <input type="text" name="title" data-live="line" required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['title_min'] }}" maxlength="{{ $c['title_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Card description *
-            <textarea name="description" rows="3" data-live="line" required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}"></textarea>
+            <textarea name="description" data-rich rows="3" required placeholder="Write the text here..."></textarea>
         </label>
         <div class="grid2">
             <label>Display order (0-{{ $c['order_max'] }})

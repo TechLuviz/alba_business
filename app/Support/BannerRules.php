@@ -15,13 +15,12 @@ class BannerRules
         // Letters, spaces and . , ' - & ! ? only (no numbers):
         // no emojis, unicode, control characters or symbols such as # @ $ % *; no leading or repeated spaces.
         $line = "/^(?! )(?!.*  )[A-Za-z .,'&!?-]+$/";
-        $paragraph = "/^(?! )(?!.*  )[A-Za-z .,'&!?-]+$/";
 
         return [
             'heading_line_1' => [$headingRequired ? 'required' : 'nullable', 'string', "min:{$t['heading_min']}", "max:{$t['heading_max']}", "regex:$line"],
             'heading_line_2' => ['nullable', 'string', "min:{$t['heading_min']}", "max:{$t['heading_max']}", "regex:$line"],
             'heading_accent' => ['nullable', 'string', "min:{$t['accent_min']}", "max:{$t['accent_max']}", "regex:$line"],
-            'description' => ['nullable', 'string', "min:{$t['description_min']}", "max:{$t['description_max']}", "regex:$paragraph"],
+            'description' => RichText::rule(false),
             'sort_order' => ['nullable', 'integer', 'min:0', "max:{$t['order_max']}"],
         ];
     }
@@ -91,7 +90,6 @@ class BannerRules
             'heading_line_1.regex' => self::TEXT_MESSAGE,
             'heading_line_2.regex' => self::TEXT_MESSAGE,
             'heading_accent.regex' => self::TEXT_MESSAGE,
-            'description.regex' => self::TEXT_MESSAGE,
             'image.dimensions' => 'The image must be between ' . config('banner.image.min_width') . 'x' . config('banner.image.min_height')
                 . ' and ' . config('banner.image.max_width') . 'x' . config('banner.image.max_height') . ' pixels.',
             'brand_logo.dimensions' => 'The logo must be between ' . config('banner.logo.min_width') . 'x' . config('banner.logo.min_height')

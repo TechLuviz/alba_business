@@ -16,7 +16,7 @@
                     <i class="pb-rule" aria-hidden="true"></i>
                 @endif
                 @if($banner->description)
-                    <p class="pb-desc" aria-label="{{ $banner->description }}">@foreach(preg_split('/\s+/', $banner->description) as $w)<span class="pd-word" aria-hidden="true" style="--w: {{ $loop->index }}">{{ $w }}</span>{{ $loop->last ? '' : ' ' }}@endforeach</p>
+                    <div class="pb-desc rich">{!! \App\Support\RichText::words($banner->description) !!}</div>
                 @endif
             </div>
         </section>
@@ -36,7 +36,7 @@
                         </i>
                         <span>
                             <strong>{{ $point->title }}</strong>
-                            @if($point->description)<small>{{ $point->description }}</small>@endif
+                            @if($point->description)<div class="rich">{!! \App\Support\RichText::html($point->description) !!}</div>@endif
                         </span>
                     </li>
                 @endforeach
@@ -55,7 +55,7 @@
                         @if($programSection->heading_accent)<em>{{ $programSection->heading_accent }}</em>@endif
                         @if($programSection->heading)<span>{{ $programSection->heading }}</span>@endif
                     </h2>
-                    @if($programSection->description)<p class="programs-desc">{{ $programSection->description }}</p>@endif
+                    @if($programSection->description)<div class="programs-desc rich">{!! \App\Support\RichText::html($programSection->description) !!}</div>@endif
                 </div>
             @endif
 

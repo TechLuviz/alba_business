@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PrivacyPolicy;
 use App\Support\HtmlSanitizer;
+use App\Support\RichText;
 use App\Support\TextRules;
 use Illuminate\Http\Request;
 
@@ -29,17 +30,7 @@ class PrivacyController extends Controller
 
         $data = $request->validate([
             'title' => TextRules::line(true, $c['title_min'], $c['title_max'], $c['word_max']),
-            'content' => [
-                'required', 'string', 'max:' . ($c['content_max'] * 4),
-                function (string $attribute, mixed $value, \Closure $fail) use ($c) {
-                    $len = mb_strlen(HtmlSanitizer::text($value));
-                    if ($len < $c['content_min']) {
-                        $fail("The policy text must have at least {$c['content_min']} characters (currently {$len}).");
-                    } elseif ($len > $c['content_max']) {
-                        $fail("The policy text may not be longer than {$c['content_max']} characters (currently {$len}).");
-                    }
-                },
-            ],
+            'content' => RichText::rule(true),
         ], TextRules::messages(['title']), ['title' => 'title', 'content' => 'policy text']);
 
         $data['content'] = HtmlSanitizer::clean($data['content']);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AudienceCard;
 use App\Models\AudienceSection;
+use App\Support\RichText;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -30,7 +31,6 @@ class AudienceSectionController extends Controller
             'eyebrow' => $this->clean($request->input('eyebrow')),
             'heading' => $this->clean($request->input('heading')),
             'highlight_text' => $this->clean($request->input('highlight_text')),
-            'description' => $this->clean($request->input('description')),
         ]);
 
         $textMsg = 'The :attribute may only contain letters, spaces and . , \' - & ! ? (no numbers, emojis, unicode or special characters).';
@@ -39,13 +39,12 @@ class AudienceSectionController extends Controller
             'eyebrow' => ['nullable', 'string', "max:{$c['eyebrow_max']}", 'regex:' . self::TEXT_PATTERN],
             'heading' => ['required', 'string', "min:{$c['heading_min']}", "max:{$c['heading_max']}", 'regex:' . self::TEXT_PATTERN],
             'highlight_text' => ['nullable', 'string', "max:{$c['highlight_max']}", 'regex:' . self::TEXT_PATTERN],
-            'description' => ['nullable', 'string', "min:{$c['description_min']}", "max:{$c['description_max']}", 'regex:' . self::TEXT_PATTERN],
+            'description' => RichText::rule(false),
             'autoplay_interval' => ['required', 'integer', "min:{$c['interval_min']}", "max:{$c['interval_max']}"],
         ], [
             'eyebrow.regex' => $textMsg,
             'heading.regex' => $textMsg,
             'highlight_text.regex' => $textMsg,
-            'description.regex' => $textMsg,
         ], [
             'eyebrow' => 'eyebrow text',
             'heading' => 'main heading',

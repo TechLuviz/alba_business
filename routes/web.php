@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BannerSettingsController;
 use App\Http\Controllers\Admin\BrandSettingsController;
 use App\Http\Controllers\Admin\DynamicBannerController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\HomeTextSectionController;
 use App\Http\Controllers\Admin\InsightCtaCardController;
 use App\Http\Controllers\Admin\ProblemSectionController;
@@ -233,6 +234,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Site Settings > Quick Contact
         Route::get('settings/quick-contact', [QuickContactController::class, 'edit'])->name('quick.edit');
         Route::put('settings/quick-contact', [QuickContactController::class, 'update'])->name('quick.update');
+
+        // Site Settings > FAQ Section (shown above the footer on every page)
+        Route::prefix('settings/faq')->name('faq.')->group(function () {
+            Route::get('/', [FaqController::class, 'index'])->name('index');
+            Route::put('settings', [FaqController::class, 'updateSettings'])->name('settings.update');
+
+            Route::patch('items/toggle-all', [FaqController::class, 'toggleAll'])->name('items.toggle-all');
+            Route::post('items', [FaqController::class, 'store'])->name('items.store');
+            Route::put('items/{faq}', [FaqController::class, 'update'])->name('items.update');
+            Route::patch('items/{faq}/toggle', [FaqController::class, 'toggle'])->name('items.toggle');
+            Route::delete('items/{faq}', [FaqController::class, 'destroy'])->name('items.destroy');
+        });
 
         // Site Settings > SEO Settings
         Route::get('settings/seo', [SeoSettingsController::class, 'edit'])->name('seo.edit');

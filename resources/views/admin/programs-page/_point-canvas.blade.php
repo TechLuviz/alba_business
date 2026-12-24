@@ -18,7 +18,7 @@
         <div class="spec">
             <strong>Requirements</strong>
             <ul>
-                <li>Text: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
+                <li>Titles and headings: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
                 <li>Icon: {{ $c['icon_recommended'] }} &middot; max {{ $c['icon_max_kb'] }} KB</li>
             </ul>
         </div>
@@ -33,7 +33,7 @@
             <input type="text" name="title" data-live="line" data-no-digits required data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['title_min'] }}" maxlength="{{ $c['title_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Short description
-            <input type="text" name="description" data-live="line" data-no-digits data-word-max="{{ $c['word_max'] }}" minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">
+            <textarea name="description" data-rich rows="3" placeholder="Write the text here..."></textarea>
         </label>
         <div class="grid2">
             <label>Display order (0-{{ $c['order_max'] }})

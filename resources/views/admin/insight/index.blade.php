@@ -27,8 +27,7 @@
                        minlength="{{ $c['accent_min'] }}" maxlength="{{ $c['accent_max'] }}" placeholder="{{ $hint }}">
             </label>
             <label>Description *
-                <textarea name="description" rows="3" data-live="line" required data-word-max="{{ $c['word_max'] }}"
-                          minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">{{ old('description', $insight->description) }}</textarea>
+                <textarea name="description" data-rich rows="3" required placeholder="Write the text here...">{{ old('description', $insight->description) }}</textarea>
             </label>
             <div class="check end" style="margin: 8px 0 16px;">
                 <span>Show section on website</span>

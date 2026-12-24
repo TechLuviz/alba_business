@@ -39,8 +39,6 @@ return [
         'heading_max' => 18,
         'accent_min' => 2,
         'accent_max' => 24,
-        'description_min' => 10,
-        'description_max' => 200,
         'button_min' => 2,
         'button_max' => 20,
         'url_max' => 255,
@@ -66,8 +64,6 @@ return [
         'eyebrow_max' => 40,
         'heading_min' => 5,
         'heading_max' => 120,
-        'description_min' => 10,
-        'description_max' => 400,
         'button_max' => 20,
         'alt_max' => 125,
     ],
@@ -87,12 +83,9 @@ return [
         'heading_max' => 60,
         'accent_min' => 5,
         'accent_max' => 60,
-        'description_min' => 20,
-        'description_max' => 300,
         'caption_min' => 2,
         'caption_max' => 30,
         'word_max' => 18,             // longest single word, so a word can never overflow its box
-        'description_word_max' => 24,
         'image' => [
             'recommended' => '800 x 1000 px (4:5 portrait) or 1000 x 1000 px (square), JPG, PNG or WEBP',
             'min_width' => 400,
@@ -111,8 +104,6 @@ return [
         'accent_max' => 40,
         'heading_min' => 5,
         'heading_max' => 40,
-        'description_min' => 20,
-        'description_max' => 200,
         'word_max' => 18,
     ],
     'program_card' => [
@@ -145,8 +136,6 @@ return [
         'format_max' => 6,
         'format_title_min' => 3,
         'format_title_max' => 40,
-        'format_desc_min' => 10,
-        'format_desc_max' => 120,
         'word_max' => 24,
         'icon' => [
             'recommended' => '128 x 128 px (square), PNG, JPG or WEBP, transparent PNG works best',
@@ -174,8 +163,6 @@ return [
     'program_banner' => [
         'title_min' => 5,
         'title_max' => 60,
-        'description_min' => 10,
-        'description_max' => 160,
         'levels_min' => 2,
         'levels_max' => 30,
         'timeline_min' => 2,
@@ -195,8 +182,6 @@ return [
     'program_help' => [
         'heading_min' => 5,
         'heading_max' => 40,
-        'description_min' => 10,
-        'description_max' => 120,
         'word_max' => 24,
         'image' => [
             'recommended' => '1000 x 600 px (landscape), JPG, PNG or WEBP',
@@ -208,14 +193,6 @@ return [
         ],
     ],
 
-    // Program detail page "About This Program" text
-    'program_about' => [
-        'min' => 20,        // characters
-        'max' => 6000,      // characters (safety cap; the real limit is max_words)
-        'max_words' => 400,
-        'word_max' => 30,
-    ],
-
     // Homepage "Meet Our Team" section (text: letters, digits, spaces and . , ' - & ! ?)
     'team' => [
         'eyebrow_min' => 2,
@@ -224,8 +201,6 @@ return [
         'heading_max' => 30,
         'accent_min' => 2,
         'accent_max' => 30,
-        'description_min' => 20,
-        'description_max' => 250,
         'word_max' => 18,
     ],
     'team_member' => [
@@ -253,15 +228,11 @@ return [
         'heading_max' => 30,
         'accent_min' => 3,
         'accent_max' => 40,
-        'description_min' => 20,
-        'description_max' => 250,
         'word_max' => 18,
     ],
     'insight_card' => [
         'title_min' => 3,
         'title_max' => 40,
-        'description_min' => 10,
-        'description_max' => 120,
         'order_max' => 999,
         'word_max' => 18,
         'image' => [
@@ -282,8 +253,6 @@ return [
         'heading_max' => 30,
         'accent_min' => 3,
         'accent_max' => 30,
-        'description_min' => 20,
-        'description_max' => 200,
         'word_max' => 18,
     ],
     'reel_card' => [
@@ -304,8 +273,6 @@ return [
     'about_banner' => [
         'heading_min' => 3,
         'heading_max' => 24,
-        'description_min' => 20,
-        'description_max' => 200,
         'word_max' => 18,
         'recommended' => '1920 x 1080 px (16:9, landscape), JPG, PNG or WEBP',
         'min_width' => 1280,
@@ -323,18 +290,11 @@ return [
         'heading_max' => 40,
         'accent_min' => 5,
         'accent_max' => 30,
-        'para1_min' => 40,
-        'para1_max' => 400,
-        'para2_min' => 40,
-        'para2_max' => 300,
-        'quote_min' => 20,
-        'quote_max' => 260,
         'name_min' => 2,
         'name_max' => 30,
         'role_min' => 2,
         'role_max' => 24,
         'word_max' => 18,
-        'long_word_max' => 24,
         'image' => [
             'recommended' => '800 x 1000 px (4:5 portrait), JPG, PNG or WEBP, subject centred',
             'min_width' => 400,
@@ -366,11 +326,8 @@ return [
         'heading_max' => 40,
         'accent_min' => 5,
         'accent_max' => 40,
-        'description_min' => 30,
-        'description_max' => 300,
         'order_max' => 999,
         'word_max' => 18,
-        'long_word_max' => 24,
         'icons' => ['target' => 'Target', 'eye' => 'Eye', 'compass' => 'Compass', 'bulb' => 'Light bulb', 'users' => 'People', 'shield' => 'Shield', 'star' => 'Star', 'heart' => 'Heart'],
     ],
 
@@ -393,12 +350,9 @@ return [
         'line_max' => 24,
         'accent_min' => 2,
         'accent_max' => 20,
-        'description_min' => 30,
-        'description_max' => 220,
         'caption_min' => 2,
         'caption_max' => 24,
         'word_max' => 18,
-        'long_word_max' => 24,
         'image' => [
             'recommended' => 'Large image 1200 x 800 px (3:2 landscape); small image 800 x 600 px (4:3). JPG, PNG or WEBP',
             'min_width' => 500,
@@ -413,8 +367,6 @@ return [
     'contact_banner' => [
         'heading_min' => 3,
         'heading_max' => 24,
-        'description_min' => 20,
-        'description_max' => 160,
         'word_max' => 18,
         'recommended' => '1920 x 1080 px (16:9, landscape), JPG, PNG or WEBP',
         'min_width' => 1280,
@@ -430,15 +382,12 @@ return [
         'heading_max' => 30,
         'accent_min' => 3,
         'accent_max' => 30,
-        'description_min' => 30,
-        'description_max' => 220,
         'email_max' => 100,
         'phone_min' => 7,
         'phone_max' => 20,
         'address_min' => 10,
         'address_max' => 160,
         'word_max' => 18,
-        'long_word_max' => 24,
     ],
     // Public contact form limits (shared by the browser checks and the server)
     'contact_form' => [
@@ -456,8 +405,6 @@ return [
     'insight_cta' => [
         'heading_min' => 3,
         'heading_max' => 30,
-        'description_min' => 20,
-        'description_max' => 200,
         'word_max' => 18,
     ],
 
@@ -465,8 +412,6 @@ return [
     'insight_banner' => [
         'heading_min' => 3,
         'heading_max' => 24,
-        'description_min' => 20,
-        'description_max' => 200,
         'word_max' => 18,
         'recommended' => '1920 x 1080 px (16:9, landscape), JPG, PNG or WEBP',
         'min_width' => 1280,
@@ -514,12 +459,9 @@ return [
         'category_max' => 20,
         'title_min' => 5,
         'title_max' => 80,
-        'description_min' => 30,
-        'description_max' => 200,
         'url_max' => 255,
         'order_max' => 999,
         'word_max' => 18,
-        'long_word_max' => 24,
         'date_min' => '2000-01-01',
         'image' => [
             'recommended' => '1200 x 800 px (3:2 landscape), JPG, PNG or WEBP',
@@ -537,18 +479,21 @@ return [
         'heading_min' => 3,
         'heading_max' => 120,
         'highlight_max' => 60,
-        'description_min' => 5,
-        'description_max' => 500,
         'interval_min' => 2,
         'interval_max' => 30,
         'padding_min' => 0,
         'padding_max' => 240,
     ],
+    'faq' => [
+        'eyebrow_max' => 60,
+        'heading_min' => 3,
+        'heading_max' => 120,
+        'question_max' => 300,
+        'order_max' => 999,
+    ],
     'audience_card' => [
         'title_min' => 2,
         'title_max' => 60,
-        'description_min' => 5,
-        'description_max' => 250,
         'alt_max' => 125,
         'order_max' => 999,
         'image' => [
@@ -565,8 +510,6 @@ return [
     'program_page_banner' => [
         'title_min' => 5,
         'title_max' => 70,
-        'description_min' => 20,
-        'description_max' => 220,
         'word_max' => 18,
         'recommended' => '1920 x 1080 px (16:9, landscape), JPG, PNG or WEBP',
         'min_width' => 1280,
@@ -578,8 +521,6 @@ return [
     'program_point' => [
         'title_min' => 3,
         'title_max' => 30,
-        'description_min' => 3,
-        'description_max' => 40,
         'order_max' => 999,
         'word_max' => 18,
         'icon_recommended' => 'Square icon, 64 x 64 px or larger (PNG, SVG, WEBP or JPG; a transparent background looks best)',
@@ -591,8 +532,6 @@ return [
         'title_min' => 3,
         'title_max' => 60,
         'word_max' => 18,
-        'content_min' => 50,    // visible characters
-        'content_max' => 30000, // visible characters
     ],
 
     // Home page "Content Section" (after Insights); the body is written in the Summernote editor
@@ -602,8 +541,6 @@ return [
         'heading_min' => 3,
         'heading_max' => 80,
         'word_max' => 18,
-        'content_min' => 350,  // words
-        'content_max' => 400,  // words
         'image' => [
             'recommended' => '1200 x 900 px (4:3), JPG, PNG or WEBP',
             'min_width' => 600,

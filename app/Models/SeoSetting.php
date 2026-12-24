@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class SeoSetting extends Model
@@ -13,6 +14,8 @@ class SeoSetting extends Model
     ];
 
     protected $fillable = ['page', 'meta_title', 'meta_description', 'focus_keyword'];
+
+    protected $casts = ['meta_description' => RichHtml::class];
 
     public static function forPage(string $page): self
     {

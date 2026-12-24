@@ -74,7 +74,7 @@
                         </label>
                     </td>
                     <td class="r actions">
-                        <button type="button" class="act" title="View" data-view="{{ json_encode(['type' => 'image', 'src' => $a->image ? asset($a->image) : '', 'title' => $a->title, 'desc' => $a->category . ' - ' . $a->published_on->format('d M Y') . "\n\n" . $a->description]) }}">@include('admin.partials.icon-eye')</button>
+                        <button type="button" class="act" title="View" data-view="{{ json_encode(['type' => 'image', 'src' => $a->image ? asset($a->image) : '', 'title' => $a->title, 'desc' => $a->category . ' - ' . $a->published_on->format('d M Y') . "\n\n" . \App\Support\RichText::text($a->description)]) }}">@include('admin.partials.icon-eye')</button>
                         <button type="button" class="act" title="Edit" data-edit-article="{{ json_encode(['id' => $a->slug, 'category' => $a->category, 'title' => $a->title, 'description' => $a->description, 'author' => $a->author, 'seo_title' => $a->seo_title, 'seo_description' => $a->seo_description, 'banner_url' => $a->banner_image ? asset($a->banner_image) : null, 'sections' => $a->sections->map->only(['title', 'body', 'read_minutes'])->values(), 'published_on' => $a->published_on->toDateString(), 'url' => $a->url, 'sort_order' => $a->sort_order, 'is_active' => $a->is_active, 'show_related' => $a->show_related, 'image_url' => $a->image ? asset($a->image) : null]) }}">@include('admin.partials.icon-edit')</button>
                         <form method="POST" action="{{ route('admin.insightpage.articles.items.destroy', $a) }}" data-confirm="Delete this article?">@csrf @method('DELETE')<button class="act del" title="Delete">@include('admin.partials.icon-trash')</button></form>
                     </td>
@@ -111,10 +111,10 @@
             const n = rowNo++;
             const row = document.createElement('div');
             row.className = 'toc-row';
-            // data-live="line" turns on the same live checks as the other fields (no emojis / special characters, no repeated spaces, long words)
+            // title: data-live="line" turns on the same live checks as the other fields (no emojis / special characters, no repeated spaces, long words)
             row.innerHTML =
                 `<label>Entry title *<input type="text" name="sections[${n}][title]" data-live="line" required data-word-max="18" minlength="3" maxlength="80" placeholder="e.g. Start with a real problem"></label>` +
-                `<label>Entry text *<textarea name="sections[${n}][body]" rows="3" data-live="line" required data-word-max="24" minlength="10" maxlength="600" placeholder="Write one short paragraph"></textarea></label>` +
+                `<label>Entry text *<textarea name="sections[${n}][body]" data-rich rows="3" required placeholder="Write the entry text"></textarea></label>` +
                 `<label>Read time in minutes (optional)<input type="number" name="sections[${n}][read_minutes]" min="1" max="60" placeholder="Leave blank to calculate automatically"></label>` +
                 `<button type="button" class="btn ghost toc-remove" aria-label="Remove entry">Remove</button>`;
             row.querySelector('input').value = title;
@@ -122,6 +122,7 @@
             row.querySelector('input[type=number]').value = minutes ?? '';
             row.querySelector('.toc-remove').onclick = () => row.remove();
             rows.appendChild(row);
+            Rich.init(row);
         }
         function setRows(list) { rows.innerHTML = ''; (list || []).forEach(s => addRow(s.title, s.body, s.read_minutes)); }
         document.getElementById('addTocRow').onclick = () => addRow();

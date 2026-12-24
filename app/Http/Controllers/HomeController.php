@@ -35,6 +35,7 @@ use App\Models\ReelSection;
 use App\Models\TeamMember;
 use App\Models\TeamSection;
 use App\Support\BannerRules;
+use App\Support\RichText;
 use App\Support\TextRules;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
@@ -115,9 +116,9 @@ class HomeController extends Controller
         $data = $request->validate([
             'heading_line_1' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_line_2' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
+            'description' => RichText::rule(true),
             'image' => BannerRules::image(! $banner->image, 'contact_banner'),
-        ], BannerRules::messages() + TextRules::messages(['heading_line_1', 'heading_line_2', 'description']) + [
+        ], BannerRules::messages() + TextRules::messages(['heading_line_1', 'heading_line_2']) + [
             'image.dimensions' => "The image must be between {$c['min_width']}x{$c['min_height']} and {$c['max_width']}x{$c['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($c['max_kb'] / 1024) . ' MB.',
         ], [
@@ -169,9 +170,9 @@ class HomeController extends Controller
         $data = $request->validate([
             'heading_line_1' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_line_2' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
+            'description' => RichText::rule(true),
             'image' => BannerRules::image(! $banner->image, 'insight_banner'),
-        ], BannerRules::messages() + TextRules::messages(['heading_line_1', 'heading_line_2', 'description']) + [
+        ], BannerRules::messages() + TextRules::messages(['heading_line_1', 'heading_line_2']) + [
             'image.dimensions' => "The image must be between {$c['min_width']}x{$c['min_height']} and {$c['max_width']}x{$c['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($c['max_kb'] / 1024) . ' MB.',
         ], [
@@ -289,14 +290,14 @@ class HomeController extends Controller
         $rules = [
             'category' => TextRules::line(true, $c['category_min'], $c['category_max'], $w),
             'title' => TextRules::line(true, $c['title_min'], $c['title_max'], $w),
-            'description' => ['required', 'string'],
+            'description' => RichText::rule(true),
             'published_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:' . $c['date_min'], 'before_or_equal:' . now()->addYear()->toDateString()],
             'author' => ['nullable', 'string', 'max:60'],
             'seo_title' => ['nullable', 'string'],
-            'seo_description' => ['nullable', 'string'],
+            'seo_description' => RichText::rule(false),
             'sections' => ['nullable', 'array', 'max:20'],
             'sections.*.title' => TextRules::line(true, 3, 80, $w),
-            'sections.*.body' => TextRules::line(true, 10, 600, $c['long_word_max']),
+            'sections.*.body' => RichText::rule(true),
             'sections.*.read_minutes' => ['nullable', 'integer', 'min:1', 'max:60'],
             'sort_order' => ['nullable', 'integer', 'min:1', "max:{$c['order_max']}"],
             'image' => BannerRules::image($creating, 'article.image'),
@@ -304,7 +305,7 @@ class HomeController extends Controller
         ];
 
         $b = config('banner.insight_banner');
-        $data = $request->validate($rules, BannerRules::messages() + TextRules::messages(['category', 'title', 'sections.*.title', 'sections.*.body']) + [
+        $data = $request->validate($rules, BannerRules::messages() + TextRules::messages(['category', 'title', 'sections.*.title']) + [
             'banner_image.dimensions' => "The banner image must be between {$b['min_width']}x{$b['min_height']} and {$b['max_width']}x{$b['max_height']} pixels.",
             'banner_image.max' => 'The banner image may not be larger than ' . round($b['max_kb'] / 1024) . ' MB.',
             'published_on.date_format' => 'Enter a valid date.',
@@ -544,7 +545,7 @@ class HomeController extends Controller
         $data = $request->validate([
             'heading' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::line(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $c['long_word_max']),
+            'description' => RichText::rule(true),
             'email' => ['required', 'string', "max:{$c['email_max']}", 'email:rfc', 'regex:/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/', 'not_regex:/\.(co|cm|con|cmo|ocm|vom|xom|cpm|comm|coom|nte|ogr|ne|or)$/i'],
             'phone' => ['required', 'string', "max:{$c['phone_max']}", 'regex:/^\+?[0-9][0-9 ()-]*[0-9]$/', function (string $attr, mixed $value, \Closure $fail) {
                 $digits = strlen(preg_replace('/\D/', '', $value));
@@ -556,7 +557,7 @@ class HomeController extends Controller
                 }
             }],
             'address' => ['required', 'string', "min:{$c['address_min']}", "max:{$c['address_max']}", "regex:/^(?! )(?!.*  )[A-Za-z0-9 .,'&#\/-]+$/"],
-        ], TextRules::messages(['heading', 'heading_accent', 'description']) + [
+        ], TextRules::messages(['heading', 'heading_accent']) + [
             'email.email' => 'Enter a valid email address, like name@example.com.',
             'email.regex' => 'Enter a valid email address, like name@example.com.',
             'phone.regex' => 'Use digits only, with an optional leading + and spaces, dashes or brackets.',
@@ -664,9 +665,9 @@ class HomeController extends Controller
         $data = $request->validate([
             'heading_line_1' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_line_2' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $w),
+            'description' => RichText::rule(true),
             'image' => BannerRules::image(! $banner->image, 'about_banner'),
-        ], BannerRules::messages() + TextRules::messagesNoDigits(['heading_line_1', 'heading_line_2', 'description']) + [
+        ], BannerRules::messages() + TextRules::messagesNoDigits(['heading_line_1', 'heading_line_2']) + [
             'image.dimensions' => "The image must be between {$c['min_width']}x{$c['min_height']} and {$c['max_width']}x{$c['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($c['max_kb'] / 1024) . ' MB.',
         ], [
@@ -698,18 +699,17 @@ class HomeController extends Controller
     {
         $c = config('banner.about_story');
         $w = $c['word_max'];
-        $lw = $c['long_word_max'];
         $story = AboutStory::current();
         $i = $c['image'];
 
-        $fields = ['eyebrow', 'heading', 'heading_accent', 'paragraph_1', 'paragraph_2', 'quote', 'person_name', 'person_role'];
+        $fields = ['eyebrow', 'heading', 'heading_accent', 'person_name', 'person_role'];
         $data = $request->validate([
             'eyebrow' => TextRules::lineNoDigits(true, $c['eyebrow_min'], $c['eyebrow_max'], $w),
             'heading' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $w),
-            'paragraph_1' => TextRules::lineNoDigits(true, $c['para1_min'], $c['para1_max'], $lw),
-            'paragraph_2' => TextRules::lineNoDigits(true, $c['para2_min'], $c['para2_max'], $lw),
-            'quote' => TextRules::lineNoDigits(true, $c['quote_min'], $c['quote_max'], $lw),
+            'paragraph_1' => RichText::rule(true),
+            'paragraph_2' => RichText::rule(true),
+            'quote' => RichText::rule(true),
             'person_name' => TextRules::lineNoDigits(true, $c['name_min'], $c['name_max'], $w),
             'person_role' => TextRules::lineNoDigits(true, $c['role_min'], $c['role_max'], $w),
             'image' => BannerRules::image(! $story->image, 'about_story.image'),
@@ -761,13 +761,13 @@ class HomeController extends Controller
             'heading_line_1' => TextRules::lineNoDigits(true, $c['line_min'], $c['line_max'], $w),
             'heading_line_2' => TextRules::lineNoDigits(true, $c['line_min'], $c['line_max'], $w),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $c['long_word_max']),
+            'description' => RichText::rule(true),
             'image_caption' => TextRules::lineNoDigits(true, $c['caption_min'], $c['caption_max'], $w),
             'image_main' => BannerRules::image(! $cta->image_main, 'about_cta.image'),
             'image_small' => BannerRules::image(! $cta->image_small, 'about_cta.image'),
         ];
 
-        $data = $request->validate($rules, BannerRules::messages() + TextRules::messagesNoDigits(['eyebrow', 'heading_line_1', 'heading_line_2', 'heading_accent', 'description', 'image_caption']) + [
+        $data = $request->validate($rules, BannerRules::messages() + TextRules::messagesNoDigits(['eyebrow', 'heading_line_1', 'heading_line_2', 'heading_accent', 'image_caption']) + [
             'image_main.dimensions' => "The large image must be between {$i['min_width']}x{$i['min_height']} and {$i['max_width']}x{$i['max_height']} pixels.",
             'image_small.dimensions' => "The small image must be between {$i['min_width']}x{$i['min_height']} and {$i['max_width']}x{$i['max_height']} pixels.",
             'image_main.max' => "The large image may not be larger than {$max} MB.",
@@ -875,8 +875,8 @@ class HomeController extends Controller
             'label' => TextRules::lineNoDigits(true, $c['label_min'], $c['label_max'], $w),
             'heading' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $c['long_word_max']),
-        ], TextRules::messagesNoDigits(['label', 'heading', 'heading_accent', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messagesNoDigits(['label', 'heading', 'heading_accent']), [
             'label' => 'label',
             'heading' => 'heading',
             'heading_accent' => 'heading accent',
@@ -993,8 +993,8 @@ class HomeController extends Controller
             'eyebrow' => TextRules::lineNoDigits(true, $c['eyebrow_min'], $c['eyebrow_max'], $w),
             'heading' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $w),
-        ], TextRules::messagesNoDigits(['eyebrow', 'heading', 'heading_accent', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messagesNoDigits(['eyebrow', 'heading', 'heading_accent']), [
             'eyebrow' => 'section label',
             'heading' => 'heading',
             'heading_accent' => 'heading accent',
@@ -1099,8 +1099,8 @@ class HomeController extends Controller
             'eyebrow' => TextRules::line(true, $c['eyebrow_min'], $c['eyebrow_max'], $w),
             'heading' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::line(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
-        ], TextRules::messages(['eyebrow', 'heading', 'heading_accent', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messages(['eyebrow', 'heading', 'heading_accent']), [
             'eyebrow' => 'section label',
             'heading' => 'heading',
             'heading_accent' => 'heading accent',
@@ -1166,12 +1166,12 @@ class HomeController extends Controller
 
         $rules = [
             'title' => TextRules::line(true, $c['title_min'], $c['title_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
+            'description' => RichText::rule(true),
             'sort_order' => ['nullable', 'integer', 'min:0', "max:{$c['order_max']}"],
             'image' => BannerRules::image($creating, 'insight_card.image'),
         ];
 
-        $messages = BannerRules::messages() + TextRules::messages(['title', 'description']) + [
+        $messages = BannerRules::messages() + TextRules::messages(['title']) + [
             'image.dimensions' => "The image must be between {$i['min_width']}x{$i['min_height']} and {$i['max_width']}x{$i['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($i['max_kb'] / 1024) . ' MB.',
         ];
@@ -1237,8 +1237,8 @@ class HomeController extends Controller
             'eyebrow' => TextRules::line(true, $c['eyebrow_min'], $c['eyebrow_max'], $w),
             'heading' => TextRules::line(true, $c['heading_min'], $c['heading_max'], $w),
             'heading_accent' => TextRules::line(true, $c['accent_min'], $c['accent_max'], $w),
-            'description' => TextRules::line(true, $c['description_min'], $c['description_max'], $w),
-        ], TextRules::messages(['eyebrow', 'heading', 'heading_accent', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messages(['eyebrow', 'heading', 'heading_accent']), [
             'eyebrow' => 'section label',
             'heading' => 'heading',
             'heading_accent' => 'highlighted heading word',
@@ -1356,8 +1356,8 @@ class HomeController extends Controller
             'eyebrow' => TextRules::lineNoDigits(true, $c['eyebrow_min'], $c['eyebrow_max'], $w),
             'heading_accent' => TextRules::lineNoDigits(true, $c['accent_min'], $c['accent_max'], $w),
             'heading' => TextRules::lineNoDigits(true, $c['heading_min'], $c['heading_max'], $w),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $w),
-        ], TextRules::messagesNoDigits(['eyebrow', 'heading_accent', 'heading', 'description']), [
+            'description' => RichText::rule(true),
+        ], TextRules::messagesNoDigits(['eyebrow', 'heading_accent', 'heading']), [
             'eyebrow' => 'section label',
             'heading_accent' => 'highlighted heading line',
             'heading' => 'heading',
@@ -1377,8 +1377,8 @@ class HomeController extends Controller
         $data = $request->validate([
             'help_image' => BannerRules::image(false, 'program_help.image'),
             'help_heading' => TextRules::lineNoDigits(false, $h['heading_min'], $h['heading_max'], $h['word_max']),
-            'help_description' => TextRules::lineNoDigits(false, $h['description_min'], $h['description_max'], $h['word_max']),
-        ], TextRules::messagesNoDigits(['help_heading', 'help_description']) + [
+            'help_description' => RichText::rule(false),
+        ], TextRules::messagesNoDigits(['help_heading']) + [
             'help_image.dimensions' => "The card image must be between {$h['image']['min_width']}x{$h['image']['min_height']} and {$h['image']['max_width']}x{$h['image']['max_height']} pixels.",
             'help_image.max' => 'The card image may not be larger than ' . round($h['image']['max_kb'] / 1024) . ' MB.',
         ], [
@@ -1487,7 +1487,7 @@ class HomeController extends Controller
             ->map(fn ($row, $k) => ['name' => $row['name'], 'icon' => $icon("tool_items.{$k}")])
             ->values()->all();
         $data['formats'] = collect($data['formats'] ?? [])
-            ->map(fn ($row, $k) => ['title' => $row['title'], 'description' => $row['description'] ?? '', 'icon' => $icon("formats.{$k}")])
+            ->map(fn ($row, $k) => ['title' => $row['title'], 'description' => RichText::normalize($row['description'] ?? '') ?? '', 'icon' => $icon("formats.{$k}")])
             ->values()->all();
 
         $used = collect($data['tool_items'])->pluck('icon')->merge(collect($data['formats'])->pluck('icon'))->filter()->all();
@@ -1552,21 +1552,15 @@ class HomeController extends Controller
             'mode' => TextRules::lineNoDigits(true, $c['mode_min'], $c['mode_max'], $w),
             'sort_order' => ['nullable', 'integer', 'min:0', "max:{$c['order_max']}"],
             'image' => BannerRules::image($creating, 'program_card.image'),
-            'about_text' => array_merge(TextRules::lineNoDigits(false, config('banner.program_about.min'), config('banner.program_about.max'), config('banner.program_about.word_max')), [function (string $attribute, mixed $value, \Closure $fail) {
-                $max = config('banner.program_about.max_words');
-                $words = count(preg_split('/\s+/u', trim((string) $value), -1, PREG_SPLIT_NO_EMPTY));
-                if ($words > $max) {
-                    $fail("The about this program text may not be longer than {$max} words (currently {$words}).");
-                }
-            }]),
+            'about_text' => RichText::rule(false),
             // SEO (all optional, no limits)
             'seo_title' => ['nullable', 'string'],
-            'seo_description' => ['nullable', 'string'],
+            'seo_description' => RichText::rule(false),
             'focus_keywords' => ['nullable', 'string'],
             // detail-page banner (all optional)
             'banner_image' => BannerRules::image(false, 'program_banner.image'),
             'banner_title' => TextRules::lineNoDigits(false, $b['title_min'], $b['title_max'], $b['word_max']),
-            'banner_description' => TextRules::lineNoDigits(false, $b['description_min'], $b['description_max'], $b['word_max']),
+            'banner_description' => RichText::rule(false),
             'banner_levels' => ['nullable', 'integer', 'min:1', 'max:99'],
             'banner_timeline' => TextRules::line(false, $b['timeline_min'], $b['timeline_max'], $b['word_max']),
             // tools & digital topics (optional): a name and an optional icon each
@@ -1577,7 +1571,7 @@ class HomeController extends Controller
             // learning format cards (optional)
             'formats' => ['nullable', 'array', "max:{$ex['format_max']}"],
             'formats.*.title' => TextRules::lineNoDigits(true, $ex['format_title_min'], $ex['format_title_max'], $ex['word_max']),
-            'formats.*.description' => TextRules::lineNoDigits(false, $ex['format_desc_min'], $ex['format_desc_max'], $ex['word_max']),
+            'formats.*.description' => RichText::rule(false),
             // curriculum points for programs without levels (optional)
             'curriculum_points' => ['nullable', 'string', function (string $attribute, mixed $value, \Closure $fail) use ($lv) {
                 $lines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $value)), 'strlen'));
@@ -1638,7 +1632,7 @@ class HomeController extends Controller
         ];
 
         $messages = BannerRules::messages()
-            + TextRules::messages(['duration', 'banner_timeline']) + TextRules::messagesNoDigits(['title', 'mode', 'about_text', 'banner_title', 'banner_description', 'levels.*.title', 'tool_items.*.name', 'formats.*.title', 'formats.*.description'])
+            + TextRules::messages(['duration', 'banner_timeline']) + TextRules::messagesNoDigits(['title', 'mode', 'banner_title', 'levels.*.title', 'tool_items.*.name', 'formats.*.title'])
             + [
                 'banner_image.dimensions' => "The banner image must be between {$b['image']['min_width']}x{$b['image']['min_height']} and {$b['image']['max_width']}x{$b['image']['max_height']} pixels.",
                 'banner_image.max' => 'The banner image may not be larger than ' . round($b['image']['max_kb'] / 1024) . ' MB.',

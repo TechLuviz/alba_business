@@ -7,6 +7,7 @@ use App\Models\ProgramPageBanner;
 use App\Models\ProgramPoint;
 use App\Models\ProgramSection;
 use App\Support\BannerRules;
+use App\Support\RichText;
 use App\Support\TextRules;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
@@ -38,9 +39,9 @@ class ProgramsPageController extends Controller
 
         $data = $request->validate([
             'title' => TextRules::lineNoDigits(true, $c['title_min'], $c['title_max'], $c['word_max']),
-            'description' => TextRules::lineNoDigits(true, $c['description_min'], $c['description_max'], $c['word_max']),
+            'description' => RichText::rule(true),
             'image' => BannerRules::image(! $banner->image, 'program_page_banner'),
-        ], BannerRules::messages() + TextRules::messagesNoDigits(['title', 'description']) + [
+        ], BannerRules::messages() + TextRules::messagesNoDigits(['title']) + [
             'image.dimensions' => "The image must be between {$c['min_width']}x{$c['min_height']} and {$c['max_width']}x{$c['max_height']} pixels.",
             'image.max' => 'The image may not be larger than ' . round($c['max_kb'] / 1024) . ' MB.',
         ], ['title' => 'title', 'description' => 'description', 'image' => 'banner image']);
@@ -123,10 +124,10 @@ class ProgramsPageController extends Controller
 
         $data = $request->validate([
             'title' => TextRules::lineNoDigits(true, $c['title_min'], $c['title_max'], $c['word_max']),
-            'description' => TextRules::lineNoDigits(false, $c['description_min'], $c['description_max'], $c['word_max']),
+            'description' => RichText::rule(false),
             'sort_order' => ['nullable', 'integer', 'min:0', "max:{$c['order_max']}"],
             'icon' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:' . $c['icon_max_kb']],
-        ], TextRules::messagesNoDigits(['title', 'description']) + [
+        ], TextRules::messagesNoDigits(['title']) + [
             'icon.mimes' => 'The icon must be a PNG, SVG, WEBP or JPG file.',
             'icon.max' => 'The icon may not be larger than ' . $c['icon_max_kb'] . ' KB.',
         ], ['title' => 'title', 'description' => 'description', 'sort_order' => 'display order', 'icon' => 'icon']);

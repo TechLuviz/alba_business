@@ -52,9 +52,9 @@ a { text-decoration: none; color: inherit; }
 /* heading lines never wrap: length is capped in the admin (18 / 18 / 24 characters) and the size scales with the screen */
 .home-hero h2 .h-line { display: block; white-space: nowrap; }
 .home-hero h2 em { font-style: italic; font-weight: 500; text-transform: none; }
-.home-hero p { max-width: 480px; font-size: 1.15rem; color: #e3e8ef; margin-bottom: 40px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-.hero-slide.active h2, .hero-slide.active p, .hero-slide.active .btn-gold { animation: heroRise .9s ease both; }
-.hero-slide.active p { animation-delay: .15s; }
+.home-hero .hero-desc { max-width: 480px; font-size: 1.15rem; color: #e3e8ef; margin-bottom: 40px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.hero-slide.active h2, .hero-slide.active .hero-desc, .hero-slide.active .btn-gold { animation: heroRise .9s ease both; }
+.hero-slide.active .hero-desc { animation-delay: .15s; }
 .hero-slide.active .btn-gold { animation-delay: .3s; }
 @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .btn-gold { white-space: nowrap; max-width: 100%; display: inline-flex; align-items: center; gap: 14px; background: var(--gold); color: #fff; padding: 18px 32px; border-radius: 10px; font-weight: 600; transition: background .2s; }
@@ -77,7 +77,7 @@ a { text-decoration: none; color: inherit; }
     /* hero text + button sit at the bottom-left of the banner */
     .hero-slide { align-items: flex-end; padding-top: 0; padding-bottom: 72px; }
     .home-hero h2 { margin-bottom: 20px; }
-    .home-hero p { margin-bottom: 24px; }
+    .home-hero .hero-desc { margin-bottom: 24px; }
     .nav-pill {
         position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: min(78vw, 300px);
         flex-direction: column; gap: 4px; padding: 72px 20px 24px; border-radius: 0 20px 20px 0;
@@ -916,8 +916,8 @@ a { text-decoration: none; color: inherit; }
 .about-banner-inner { position: relative; z-index: 1; max-width: 980px; }
 .about-banner h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 5.6rem); line-height: 1.08; margin-bottom: 32px; animation: heroRise .9s ease both; }
 .about-banner h1 span { display: block; overflow-wrap: break-word; }
-.about-banner p { max-width: 620px; margin: 0 auto; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.7; color: #e3e8ef; overflow-wrap: anywhere; animation: heroRise .9s ease .15s both; }
-@media (prefers-reduced-motion: reduce) { .about-banner h1, .about-banner p { animation: none; } }
+.about-banner p, .about-banner .rich { max-width: 620px; margin: 0 auto; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.7; color: #e3e8ef; overflow-wrap: anywhere; animation: heroRise .9s ease .15s both; }
+@media (prefers-reduced-motion: reduce) { .about-banner h1, .about-banner p, .about-banner .rich { animation: none; } }
 
 
 /* ==========================================================================
@@ -967,7 +967,7 @@ a { text-decoration: none; color: inherit; }
 .principle h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.15; margin-bottom: 12px; overflow-wrap: break-word; }
 .principle h3 span, .principle h3 em { display: block; }
 .principle h3 em { font-style: italic; color: var(--gold-dark); }
-.principle p.principle-desc { max-width: 600px; font-size: .95rem; line-height: 1.7; color: #5b6677; overflow-wrap: anywhere; }
+.principle .principle-desc { max-width: 600px; font-size: .95rem; line-height: 1.7; color: #5b6677; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .about-principles { grid-template-columns: 1fr; } .principles-media { min-height: 300px; aspect-ratio: 16 / 10; } .principles-media::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .principle { opacity: 1; transform: none; transition: none; } }
 
@@ -1249,7 +1249,7 @@ a { text-decoration: none; color: inherit; }
 .insight-section { margin-bottom: 28px; padding: 4px 0 4px 16px; border-left: 2px solid transparent; transition: border-color .3s; }
 .insight-section.is-focus { border-left-color: var(--gold); }
 .insight-section h2 { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 6px; overflow-wrap: anywhere; }
-.insight-section p { font-size: .95rem; line-height: 1.7; color: #c9d1dc; overflow-wrap: anywhere; }
+.insight-section .rich { font-size: .95rem; line-height: 1.7; color: #c9d1dc; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .insight-byline { flex-direction: column; align-items: flex-start; } .insight-byline time { margin-left: 0; } }
 
 /* Insight detail: call-to-action card and "share this article" */
@@ -1257,7 +1257,7 @@ a { text-decoration: none; color: inherit; }
 .insight-cta h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.3rem; line-height: 1.2; color: #fff; overflow-wrap: anywhere; }
 .insight-cta h3 em { display: block; font-style: normal; color: #f5a623; }
 .insight-cta-rule { display: block; width: 40px; height: 2px; margin: 12px auto; background: #f5a623; }
-.insight-cta p { margin: 0 auto 16px; font-size: .82rem; line-height: 1.6; color: #e3e8ef; overflow-wrap: anywhere; }
+.insight-cta .rich { margin: 0 auto 16px; font-size: .82rem; line-height: 1.6; color: #e3e8ef; overflow-wrap: anywhere; }
 .insight-cta-btn { display: inline-block; padding: 9px 22px; border-radius: 10px; font-size: .88rem; background: #ffb21f; color: #0a1628; font-weight: 700; transition: background .2s, transform .2s; }
 .insight-cta-btn:hover { background: #ffc24d; transform: translateY(-2px); }
 .insight-share { margin-top: 22px; }
@@ -1466,7 +1466,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
 .program-help-body { padding: 28px 30px 32px; min-width: 0; }
 .program-help-rule { display: block; width: 48px; height: 2px; margin-bottom: 18px; background: var(--gold); }
 .program-help h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.2; margin-bottom: 12px; overflow-wrap: anywhere; word-break: break-word; }
-.program-help p { color: #c9d1dc; line-height: 1.6; margin-bottom: 24px; overflow-wrap: anywhere; word-break: break-word; }
+.program-help .rich { color: #c9d1dc; line-height: 1.6; margin-bottom: 24px; overflow-wrap: anywhere; word-break: break-word; }
 .program-help-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border: 1px solid var(--gold); border-radius: 10px; color: var(--gold); font-weight: 600; transition: background .2s, color .2s; }
 .program-help-btn:hover { background: var(--gold); color: #0a1628; }
 @media (max-width: 960px) { .program-detail .program-layout.has-side { grid-template-columns: minmax(0, 1fr); } .program-help { position: static; } }
@@ -1508,7 +1508,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
 .program-format { display: flex; align-items: flex-start; gap: 16px; min-width: 0; padding: 22px; background: #0a0e17; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; }
 .program-format > div { min-width: 0; }
 .program-format strong { display: block; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; }
-.program-format p { margin-top: 6px; font-size: .85rem; line-height: 1.5; color: #9aa5b5; overflow-wrap: anywhere; word-break: break-word; }
+.program-format .rich { margin-top: 6px; font-size: .85rem; line-height: 1.5; color: #9aa5b5; overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 600px) { .program-tools, .program-formats { grid-template-columns: 1fr; } }
 
 /* Program detail: custom tool / format icons */
@@ -1656,7 +1656,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     @supports ((-webkit-background-clip: text) or (background-clip: text)) {
         .program-detail :is(h2, h3, .program-about, .program-detail-features li span, .program-curr-points li, .curr-item li,
-            .curr-text strong, .program-tools span, .program-format strong, .program-format p, .program-help p,
+            .curr-text strong, .program-tools span, .program-format strong, .program-format .rich, .program-help .rich,
             .program-detail-meta, .program-curr-head p) {
             --ribbon-base: #fff;
             background-image: linear-gradient(90deg, var(--ribbon-base) 0%, var(--ribbon-base) 38%, var(--gold) 46%, #f6d9a8 50%, var(--gold) 54%, var(--ribbon-base) 62%, var(--ribbon-base) 100%);
@@ -1664,13 +1664,13 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
             -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent; color: transparent;
         }
-        .program-detail :is(.program-about, .program-help p, .program-detail-meta) { --ribbon-base: #c9d1dc; }
+        .program-detail :is(.program-about, .program-help .rich, .program-detail-meta) { --ribbon-base: #c9d1dc; }
         .program-detail :is(.program-curr-points li, .curr-item li) { --ribbon-base: #d3dae5; }
-        .program-detail :is(.program-format p, .program-curr-head p) { --ribbon-base: #9aa5b5; }
+        .program-detail :is(.program-format .rich, .program-curr-head p) { --ribbon-base: #9aa5b5; }
         .program-detail h2, .program-detail h3 { width: fit-content; max-width: 100%; }
 
         .program-detail :is(h2, h3, .program-about, .program-detail-features li span, .program-curr-points li, .curr-item li,
-            .curr-text strong, .program-tools span, .program-format strong, .program-format p, .program-help p,
+            .curr-text strong, .program-tools span, .program-format strong, .program-format .rich, .program-help .rich,
             .program-detail-meta, .program-curr-head p):hover {
             animation: aboutRibbon 2.2s linear infinite;
         }
@@ -1692,7 +1692,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
 .programs-points-list i img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .programs-points-list span { min-width: 0; display: grid; gap: 2px; }
 .programs-points-list strong { font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; }
-.programs-points-list small { font-size: .78rem; color: #6b7587; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
+.programs-points-list .rich { font-size: .78rem; color: #6b7587; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 768px) {
     .programs-points-list { padding-left: 20px; padding-right: 20px; }
 }
@@ -1929,7 +1929,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
     .home-hero:has(.hero-video) .hero-content.container { padding-left: 14px; padding-right: 14px; max-width: 70%; margin-left: 0; }
     .home-hero:has(.hero-video) .hero-slide h2 { font-size: clamp(.95rem, 4.6vw, 1.3rem); line-height: 1.1; margin-bottom: 6px; }
     .home-hero:has(.hero-video) .hero-slide h2 .h-line { white-space: normal; }
-    .home-hero:has(.hero-video) .hero-slide p { font-size: .7rem; line-height: 1.35; margin-bottom: 8px; -webkit-line-clamp: 2; }
+    .home-hero:has(.hero-video) .hero-slide .hero-desc { font-size: .7rem; line-height: 1.35; margin-bottom: 8px; -webkit-line-clamp: 2; }
     .home-hero:has(.hero-video) .hero-slide .btn-gold { padding: 6px 12px; font-size: .75rem; }
 }
 @media (max-width: 768px) {
@@ -1944,7 +1944,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
     .home-hero:not(:has(.hero-video)) .hero-overlay::before { background: linear-gradient(180deg, rgba(10,22,40,0) 35%, rgba(10,22,40,.88) 100%); }
     .home-hero:not(:has(.hero-video)) .hero-slide h2 { font-size: clamp(1.5rem, 7vw, 2rem); margin-bottom: 12px; }
     .home-hero:not(:has(.hero-video)) .hero-slide h2 .h-line { white-space: normal; }
-    .home-hero:not(:has(.hero-video)) .hero-slide p { font-size: .9rem; margin-bottom: 16px; }
+    .home-hero:not(:has(.hero-video)) .hero-slide .hero-desc { font-size: .9rem; margin-bottom: 16px; }
     .home-hero:not(:has(.hero-video)) .hero-slide .btn-gold { padding: 10px 18px; font-size: .9rem; }
     .home-hero:not(:has(.hero-video)) .hero-dots { bottom: 20px; }
 }
@@ -1954,7 +1954,7 @@ a.insight-arrow:hover, a.insight-arrow:focus-visible { background: var(--gold); 
 .hero-video { transition: none; }
 .hero-video.is-ready { opacity: 1; }
 @media (max-width: 768px) {
-    .hero-slide.active h2, .hero-slide.active p, .hero-slide.active .btn-gold { animation: none; }
+    .hero-slide.active h2, .hero-slide.active .hero-desc, .hero-slide.active .btn-gold { animation: none; }
 }
 
 /* Blog card arrow: on hover the circle fills gold, so the arrow must switch to a dark colour to stay visible
@@ -2050,7 +2050,7 @@ input, textarea, select, [contenteditable="true"],
     .principles-body { padding: 36px 20px 40px; }
     .principle { gap: 16px; min-width: 0; }
     .principle-icon { margin-top: 6px; margin-left: 4px; }
-    .principle-text, .principle h3, .principle p.principle-desc { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
+    .principle-text, .principle h3, .principle .principle-desc { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
 }
 
 /* Table of contents: the chosen section lands just BELOW the fixed header (97px) with a small gap, never behind it. */
@@ -2237,3 +2237,46 @@ html { background: var(--navy); }
     .qc-btn:hover, .qc-btn:focus-visible { max-width: 150px; }
     .qc-toggle { width: 18px; }
 }
+
+/* ===== Descriptions written in the admin editor (.rich) =====
+   The box keeps its section's own look; the paragraphs, lists and links inside follow it.
+   The repeated class makes these win over section rules such as ".about-banner p" or ".program-format strong". */
+.rich.rich.rich :is(p, li, h2, h3, h4) { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; max-width: none; margin: 0; padding: 0; border: 0; animation: none; overflow-wrap: anywhere; }
+.rich.rich.rich :is(p, h2, h3, h4) { display: block; }
+.rich.rich.rich :is(h2, h3, h4) { font-weight: 700; }
+.rich.rich.rich.rich > * + * { margin-top: .8em; }
+.rich.rich.rich :is(ul, ol) { display: block; padding: 0 0 0 1.4em; text-align: left; }
+.rich.rich.rich ul { list-style: disc outside; }
+.rich.rich.rich ol { list-style: decimal outside; }
+.rich.rich.rich li { display: list-item; }
+.rich.rich.rich li + li { margin-top: .3em; }
+.rich.rich.rich strong { display: inline; font: inherit; font-weight: 700; color: inherit; }
+.rich.rich.rich em { font: inherit; font-style: italic; color: inherit; }
+.rich.rich.rich a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.rich.rich.rich hr { border: 0; border-top: 1px solid currentColor; opacity: .25; }
+.about-banner .rich :is(ul, ol) { width: fit-content; margin-left: auto; margin-right: auto; }
+.about-story-quote.rich > :first-child::before { content: '\201C'; }
+.about-story-quote.rich > :last-child::after { content: '\201D'; }
+
+
+/* ===== FAQ section (above the footer on every page) ===== */
+.faq-section { background: #fbf9f5; color: #0a1628; padding: clamp(56px, 7vw, 110px) 0; }
+.faq-section .container { max-width: 1000px; }
+.faq-head { text-align: center; margin-bottom: clamp(28px, 4vw, 52px); }
+.faq-eyebrow { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #8a6414; margin-bottom: 18px; overflow-wrap: anywhere; }
+.faq-eyebrow span { width: 40px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.faq-section h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.15; overflow-wrap: anywhere; }
+.faq-intro { max-width: 680px; margin: 16px auto 0; color: #525866; }
+.faq-intro :is(ul, ol) { width: fit-content; margin-left: auto; margin-right: auto; }
+.faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.faq-item { min-width: 0; background: #fff; border: 1px solid #e8e3d9; border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.faq-item[open] { border-color: var(--gold); box-shadow: 0 12px 30px rgba(20, 30, 50, .07); }
+.faq-item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: clamp(16px, 2vw, 22px) clamp(16px, 2.4vw, 28px); cursor: pointer; list-style: none; border-radius: 14px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+.faq-item h3 { flex: 1; min-width: 0; font-size: clamp(1rem, 1.3vw, 1.12rem); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.faq-item summary svg { flex-shrink: 0; margin-top: 3px; color: var(--gold-dark); transition: transform .25s ease; }
+.faq-item[open] summary svg { transform: rotate(180deg); }
+.faq-answer { padding: 0 clamp(16px, 2.4vw, 28px) clamp(18px, 2.2vw, 26px); color: #525866; line-height: 1.75; overflow-wrap: anywhere; }
+.faq-section .rich.rich.rich a { color: #8a6414; }
+@media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary svg { transition: none; } }

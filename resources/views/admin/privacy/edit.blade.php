@@ -20,11 +20,10 @@
         </label>
 
         <h3>Policy text</h3>
-        <p class="hint">Write the policy in the editor: headings, bold, lists and links are supported. Pasted formatting is cleaned automatically and scripts, images and styles are removed. {{ number_format($c['content_min']) }}&ndash;{{ number_format($c['content_max']) }} characters.</p>
+        <p class="hint">Write the policy in the editor: headings, bold, lists and links are supported. Pasted formatting is cleaned automatically and scripts, images and styles are removed.</p>
         <textarea name="content" id="privacyContent">{{ old('content', $policy->content) }}</textarea>
         <p class="field-error" id="privacyError" role="alert"></p>
         @error('content')<p class="field-error" style="display:block">{{ $message }}</p>@enderror
-        <small id="privacyCount" style="color: var(--muted)"></small>
 
         <h3>Visibility</h3>
         <div class="check end">
@@ -41,13 +40,9 @@
 @endsection
 
 @push('scripts')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.js"></script>
 <script>
     (function () {
-        const MIN = {{ $c['content_min'] }}, MAX = {{ $c['content_max'] }};
-        const $ed = $('#privacyContent'), err = document.getElementById('privacyError'), count = document.getElementById('privacyCount');
+        const $ed = $('#privacyContent'), err = document.getElementById('privacyError');
         $ed.summernote({
             height: 420, placeholder: 'Write the page text here...', disableDragAndDrop: true,
             toolbar: [
@@ -60,21 +55,14 @@
             styleTags: ['p', 'h2', 'h3', 'h4', 'blockquote'],
             callbacks: { onChange() { check(); } },
         });
-        function textLen() {
-            const box = document.createElement('div');
-            box.innerHTML = $ed.summernote('code').replace(/<\/(p|li|h[1-6]|blockquote)>|<br\s*\/?>/gi, m => m + ' ');
-            return box.textContent.replace(/[\s ]+/g, ' ').trim().length;
-        }
         function check() {
-            const n = textLen(); let msg = '';
-            if (n < MIN) msg = 'The policy text must have at least ' + MIN + ' characters (currently ' + n + ').';
-            else if (n > MAX) msg = 'The policy text may not be longer than ' + MAX.toLocaleString() + ' characters (currently ' + n.toLocaleString() + ').';
+            const box = document.createElement('div');
+            box.innerHTML = $ed.summernote('code');
+            const msg = box.textContent.replace(/[\s\u00a0]+/g, '') ? '' : 'The policy text is required.';
             err.textContent = msg; err.style.display = msg ? 'block' : '';
             document.querySelector('.note-editor').style.borderColor = msg ? '#c0392b' : '';
-            count.textContent = n.toLocaleString() + ' / ' + MAX.toLocaleString() + ' characters';
             return msg;
         }
-        check();
         document.getElementById('privacyForm').addEventListener('submit', e => {
             $ed.val($ed.summernote('code'));
             if (check()) { e.preventDefault(); e.stopImmediatePropagation(); document.querySelector('.note-editable').focus(); }

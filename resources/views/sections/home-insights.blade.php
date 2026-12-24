@@ -9,7 +9,7 @@
                     <span>{{ $insightSection->heading }}</span>
                     <em>{{ $insightSection->heading_accent }}</em>
                 </h2>
-                @if($insightSection->description)<p class="insights-desc">{{ $insightSection->description }}</p>@endif
+                @if($insightSection->description)<div class="insights-desc rich">{!! \App\Support\RichText::html($insightSection->description) !!}</div>@endif
                 {{-- Static button: change the text / link here in the code --}}
                 <a href="{{ route('insights') }}" class="insights-btn">Explore All Blogs <span aria-hidden="true">&rarr;</span></a>
             </div>
@@ -23,7 +23,7 @@
                         <div class="insight-body">
                             <p class="insight-num"><span>{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span><i></i></p>
                             <h3>{{ $card->title }}</h3>
-                            <p class="insight-text">{{ $card->description }}</p>
+                            <p class="insight-text">{{ \App\Support\RichText::text($card->description) }}</p>
                         </div>
                         <a class="insight-arrow" href="{{ route('insights.show', $card) }}" aria-label="Read article: {{ $card->title }}">&rarr;</a>
                     </article>

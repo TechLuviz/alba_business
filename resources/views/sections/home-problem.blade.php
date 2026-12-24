@@ -9,7 +9,7 @@
                     @if($problem->heading)<span>{{ $problem->heading }}</span>@endif
                     @if($problem->heading_accent)<em>{{ $problem->heading_accent }}</em>@endif
                 </h2>
-                @if($problem->description)<p class="problem-text">{{ $problem->description }}</p>@endif
+                @if($problem->description)<div class="problem-text rich">{!! \App\Support\RichText::html($problem->description) !!}</div>@endif
                 {{-- Static button: change the text / link here in the code --}}
                 <a href="{{ route('programs.index') }}" class="btn-gold">
                     <span>Explore Programs</span>

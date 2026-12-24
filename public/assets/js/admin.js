@@ -24,7 +24,9 @@ const Admin = (() => {
             Object.entries(opts.data).forEach(([k, v]) => {
                 const el = form.elements[k];
                 if (!el || el.type === 'file') return;
-                if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+                if (el.type === 'checkbox') el.checked = !!v;
+                else if (el.matches('[data-rich]')) Rich.set(el, v);
+                else el.value = v ?? '';
             });
         }
 
@@ -221,7 +223,7 @@ const Admin = (() => {
     document.addEventListener('drop', e => { if (e.target.matches && e.target.matches(NUM)) e.preventDefault(); });
 
     /* ---- block emojis/symbols: typed or pasted characters outside the allowed set are removed immediately ---- */
-    const FIELDS = '.canvas-body input[name], .canvas-body textarea[name]';
+    const FIELDS = '.canvas-body input[name], .canvas-body textarea[name]:not([data-rich])';
     const TEXT = '[name^=heading_], [name=description], [data-clean-text]';
     const LIVE_PLAIN = 'form[data-live-validate] [data-live]:not([data-live=date]):not([data-live=number]):not([data-live=email]):not([data-live=phone]):not([data-live=address]):not([data-live=url]):not([data-live=points])';
     function stripDisallowed(el) {

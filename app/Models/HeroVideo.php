@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
 use Illuminate\Database\Eloquent\Model;
 
 class HeroVideo extends Model
@@ -11,5 +12,5 @@ class HeroVideo extends Model
         'description', 'button_text', 'button_url', 'sort_order', 'is_active',
     ];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'description' => RichHtml::class];
 }

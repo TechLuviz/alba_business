@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Casts\RichHtml;
+use App\Support\RichText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -10,7 +12,7 @@ class InsightArticle extends Model
 {
     protected $fillable = ['category', 'title', 'slug', 'author', 'seo_title', 'seo_description', 'description', 'published_on', 'image', 'banner_image', 'url', 'sort_order', 'is_active', 'show_related'];
 
-    protected $casts = ['published_on' => 'date', 'is_active' => 'boolean', 'show_related' => 'boolean'];
+    protected $casts = ['published_on' => 'date', 'is_active' => 'boolean', 'show_related' => 'boolean', 'description' => RichHtml::class, 'seo_description' => RichHtml::class];
 
     protected static function booted(): void
     {
@@ -25,7 +27,7 @@ class InsightArticle extends Model
     /** Short teaser for cards: the first two sentences of the description (the full text is shown on the detail page). */
     public function excerpt(int $sentences = 2): string
     {
-        $text = trim(preg_replace('/\s+/u', ' ', (string) $this->description));
+        $text = RichText::text($this->description);
         $parts = preg_split('/(?<=[.!?])\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
 
         return implode(' ', array_slice($parts, 0, $sentences));

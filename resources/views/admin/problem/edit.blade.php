@@ -26,8 +26,7 @@
                    minlength="{{ $c['accent_min'] }}" maxlength="{{ $c['accent_max'] }}" placeholder="{{ $hint }}">
         </label>
         <label>Description *
-            <textarea name="description" rows="4" data-live="line" data-no-digits required data-word-max="{{ $c['description_word_max'] }}"
-                      minlength="{{ $c['description_min'] }}" maxlength="{{ $c['description_max'] }}" placeholder="{{ $hint }}">{{ old('description', $problem->description) }}</textarea>
+            <textarea name="description" data-rich rows="4" required placeholder="Write the text here...">{{ old('description', $problem->description) }}</textarea>
         </label>
 
         <h3>Cards</h3>

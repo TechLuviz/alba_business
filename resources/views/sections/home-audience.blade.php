@@ -18,9 +18,9 @@
                     </h2>
 
                     @if($audience->description)
-                        <p class="audience-desc" style="color: {{ $audience->description_color ?: '#525866' }}; @if(($audience->heading_align ?? 'left') === 'center') margin-left: auto; margin-right: auto; @elseif(($audience->heading_align ?? 'left') === 'right') margin-left: auto; @endif">
-                            {{ $audience->description }}
-                        </p>
+                        <div class="audience-desc rich" style="color: {{ $audience->description_color ?: '#525866' }}; @if(($audience->heading_align ?? 'left') === 'center') margin-left: auto; margin-right: auto; @elseif(($audience->heading_align ?? 'left') === 'right') margin-left: auto; @endif">
+                            {!! \App\Support\RichText::html($audience->description) !!}
+                        </div>
                     @endif
                 </div>
 
@@ -42,7 +42,7 @@
                                         <span class="audience-card-num" style="color: {{ $audience->highlight_color ?: '#C8914A' }};">{{ $formattedNum }} &mdash;</span>
                                         <h3 class="audience-card-title">{{ $card->title }}</h3>
                                         @if($card->description)
-                                            <p class="audience-card-desc">{{ $card->description }}</p>
+                                            <div class="audience-card-desc rich">{!! \App\Support\RichText::html($card->description) !!}</div>
                                         @endif
                                     </div>
 

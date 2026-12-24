@@ -18,7 +18,7 @@
         <div class="spec">
             <strong>Requirements</strong>
             <ul>
-                <li>Text: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
+                <li>Titles and headings: letters, numbers, spaces and <code>. , ' - &amp; ! ?</code> only &mdash; no emojis, symbols, leading or repeated spaces.</li>
                 <li>Image: {{ $img['recommended'] }}</li>
                 <li>Min {{ $img['min_width'] }} x {{ $img['min_height'] }} px &middot; max {{ $img['max_width'] }} x {{ $img['max_height'] }} px &middot; max {{ round($img['max_kb'] / 1024) }} MB</li>
             </ul>
@@ -69,7 +69,7 @@
             <input type="text" name="banner_title" data-live="line" data-no-digits data-word-max="{{ $b['word_max'] }}" minlength="{{ $b['title_min'] }}" maxlength="{{ $b['title_max'] }}" placeholder="Leave blank to use the program title">
         </label>
         <label>Banner description
-            <textarea name="banner_description" rows="3" data-live="line" data-no-digits data-word-max="{{ $b['word_max'] }}" minlength="{{ $b['description_min'] }}" maxlength="{{ $b['description_max'] }}" placeholder="{{ $hint }}"></textarea>
+            <textarea name="banner_description" data-rich rows="3" placeholder="Write the text here..."></textarea>
         </label>
         <div class="grid2">
             <label>Levels text
@@ -80,9 +80,8 @@
             </label>
         </div>
 
-        @php($ab = config('banner.program_about'))
         <label>About this program (detail page)
-            <textarea name="about_text" rows="8" data-live="line" data-no-digits data-word-max="{{ $ab['word_max'] }}" data-max-words="{{ $ab['max_words'] }}" minlength="{{ $ab['min'] }}" placeholder="{{ $hint }} - up to {{ $ab['max_words'] }} words"></textarea>
+            <textarea name="about_text" data-rich rows="8" placeholder="Write the text here..."></textarea>
         </label>
 
         @php($lvc = config('banner.program_levels'))
@@ -101,7 +100,7 @@
         <p class="hint">Up to {{ $ex['tools_max'] }} tools. Icons are optional: {{ $ex['icon']['recommended'] }} &middot; min {{ $ex['icon']['min_width'] }} x {{ $ex['icon']['min_height'] }} px &middot; max {{ round($ex['icon']['max_kb'] / 1024) }} MB. Without an icon a default one is shown.</p>
 
         <h4 style="margin: 18px 0 6px;">Learning Format <small style="font-weight:400;color:#7a8594">(optional, up to {{ $ex['format_max'] }} cards)</small></h4>
-        <div id="formatsList" data-max="{{ $ex['format_max'] }}" data-word-max="{{ $ex['word_max'] }}" data-title-min="{{ $ex['format_title_min'] }}" data-title-max="{{ $ex['format_title_max'] }}" data-desc-min="{{ $ex['format_desc_min'] }}" data-desc-max="{{ $ex['format_desc_max'] }}"></div>
+        <div id="formatsList" data-max="{{ $ex['format_max'] }}" data-word-max="{{ $ex['word_max'] }}" data-title-min="{{ $ex['format_title_min'] }}" data-title-max="{{ $ex['format_title_max'] }}"></div>
         <button type="button" class="btn ghost" id="addFormatBtn">+ Add format</button>
 
         <h4 style="margin: 18px 0 6px;">SEO <small style="font-weight:400;color:#7a8594">(optional)</small></h4>
@@ -109,7 +108,7 @@
             <input type="text" name="seo_title" placeholder="SEO title">
         </label>
         <label>SEO description
-            <textarea name="seo_description" rows="3" placeholder="SEO description"></textarea>
+            <textarea name="seo_description" data-rich rows="3" placeholder="SEO description"></textarea>
         </label>
         <label>Focus keywords
             <input type="text" name="focus_keywords" placeholder="e.g. business program, leadership course">
